@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fundo">#FF0D0D0F</color>
+    <color name="marca">#FFFF5A00</color>
+    <color name="w_fundo">#FF141417</color>
+    <color name="w_fundo_claro">#FFFFFFFF</color>
+    <color name="w_txt">#FFFFFFFF</color>
+    <color name="w_txt2">#FF8B95A3</color>
+    <color name="w_txt_claro">#FF101114</color>
+    <color name="w_txt2_claro">#FF6B7280</color>
+    <color name="w_linha">#FF2B2B31</color>
+    <color name="w_linha_claro">#FFE4E7EC</color>
+</resources>

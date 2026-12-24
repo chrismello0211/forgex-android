@@ -1,0 +1,12 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>mini</title></head>
+<body style="background:#0D0D0F;color:#fff;font:15px sans-serif"><h1>Página de teste</h1><pre id="l"></pre>
+<script>
+window.EV=[]; window.P=null; window.PORTAS=0;
+const anota=o=>{ EV.push(o); document.getElementById('l').textContent=EV.map(x=>JSON.stringify(x)).join('\n').slice(-1500); };
+addEventListener('message', e=>{
+  anota({origem:e.origin, dado:String(e.data).slice(0,60), portas:e.ports.length, fonte:!!e.source});
+  if(e.ports[0]){ P=e.ports[0]; PORTAS++; P.onmessage=m=>anota({porta:PORTAS, msg:String(m.data)}); manda({t:'oi',v:1,on:!document.hidden}); }
+});
+document.addEventListener('visibilitychange', ()=>{ anota({vis:document.visibilityState}); if(P) manda({t:'vis',on:!document.hidden}); });
+function manda(o){ P.postMessage(JSON.stringify(o)); }
+</script></body></html>

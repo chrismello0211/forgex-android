@@ -1,0 +1,77 @@
+"""Controle do emulador: adb, fotos, notificacoes e a pagina aberta no Chrome (protocolo de depuracao)."""
+import json, os, re, subprocess, time, urllib.request, xml.etree.ElementTree as ET
+PKG='io.github.chrismello0211.forgex'
+SAIDA=os.environ.get('SAIDA','saida'); os.makedirs(SAIDA,exist_ok=True)
+def sh(*a,t=60,bruto=False):
+    r=subprocess.run(['adb','shell',*a],capture_output=True,timeout=t); return r.stdout if bruto else r.stdout.decode('utf-8','replace')
+def adb(*a,t=180): r=subprocess.run(['adb',*a],capture_output=True,timeout=t); return (r.stdout+r.stderr).decode('utf-8','replace')
+API=int(sh('getprop','ro.build.version.sdk').strip() or 0)
+def foto(nome):
+    b=subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True,timeout=60).stdout
+    open(f'{SAIDA}/{nome}.png','wb').write(b); print('  foto',nome,len(b),flush=True)
+def espera(f,t=20,passo=.4,oque=''):
+    fim=time.time()+t
+    while time.time()<fim:
+        try:
+            v=f()
+            if v: return v
+        except Exception as e: v=e
+        time.sleep(passo)
+    print('  (tempo esgotado)',oque,flush=True); return None
+def acende(): sh('input','keyevent','224')
+def apaga(): sh('input','keyevent','223')
+def tela():
+    sh('uiautomator','dump','/sdcard/t.xml',t=40); x=sh('cat','/sdcard/t.xml')
+    try: return [n.attrib for n in ET.fromstring(x[x.index('<?xml'):] if '<?xml' in x else x).iter('node')]
+    except Exception as e: return []
+def acha(txt,nos=None):
+    for n in (nos if nos is not None else tela()):
+        for c in ('text','content-desc'):
+            if re.search(txt,n.get(c,''),re.I):
+                a=list(map(int,re.findall(r'-?\d+',n['bounds']))); return ((a[0]+a[2])//2,(a[1]+a[3])//2,n)
+    return None
+def toca(txt,t=10):
+    p=espera(lambda:acha(txt),t,oque='achar "'+txt+'"')
+    if p: sh('input','tap',str(p[0]),str(p[1])); return True
+    return False
+def notifs():
+    """Notificacoes do app na tela agora: id -> dados."""
+    d=sh('dumpsys','notification','--noredact'); o={}
+    for b in re.split(r'\n\s*NotificationRecord\(',d)[1:]:
+        if f'pkg={PKG}' not in b[:400]: continue
+        g=lambda r:(re.search(r,b) or [None,None])[1]
+        i=g(r'\bid=(\d+)')
+        if i in o: continue
+        o[i]=dict(canal=g(r'channel=([\w.]+)') or g(r"mId='([^']+)'"),flags=g(r'flags=(\S+)'),titulo=g(r'android\.title=\w+ \(([^)]*)\)'),texto=g(r'android\.text=\w+ \(([^)]*)\)'),
+            timeout=g(r'timeout=(\S+)') or g(r'mTimeoutAfter=(\d+)'),quando=g(r'when=(\d+)'),crono=g(r'showChronometer=\w+ \((\w+)\)'),promo='PROMOTED_ONGOING' in b or 'promotedOngoing=true' in b,bruto=b[:2500])
+    return o
+def log(tag='ForgeX'): return [l for l in adb('logcat','-d','-v','time').splitlines() if tag in l]
+class Pagina:
+    def __init__(s,parte='treino-gym'):
+        import websocket
+        adb('forward','tcp:9222','localabstract:chrome_devtools_remote'); s.parte=parte; s.ws=None; s.n=0; s.websocket=websocket
+    def liga(s,t=60):
+        def f():
+            l=json.load(urllib.request.urlopen('http://localhost:9222/json',timeout=5))
+            p=[x for x in l if x.get('type')=='page' and s.parte in x.get('url','')]
+            if not p: return None
+            s.ws=s.websocket.create_connection(p[0]['webSocketDebuggerUrl'],timeout=30,suppress_origin=True); s.url=p[0]['url']; return True
+        r=espera(f,t,1,'pagina no Chrome')
+        if not r:
+            try: print(urllib.request.urlopen('http://localhost:9222/json',timeout=5).read().decode()[:1500])
+            except Exception as e: print('sem depuracao:',e)
+        return r
+    def js(s,c,promessa=True):
+        s.n+=1; s.ws.send(json.dumps({'id':s.n,'method':'Runtime.evaluate','params':{'expression':c,'returnByValue':True,'awaitPromise':promessa,'userGesture':True}}))
+        while True:
+            m=json.loads(s.ws.recv())
+            if m.get('id')==s.n:
+                r=m.get('result',{})
+                if 'exceptionDetails' in r: raise RuntimeError(json.dumps(r['exceptionDetails'])[:600])
+                return r.get('result',{}).get('value')
+R=[]
+def confere(nome,ok,extra=''):
+    R.append((nome,bool(ok))); print(('  ok   ' if ok else '  FALHA ')+nome+(' | '+str(extra)[:300] if (extra!='' and not ok) or (extra!='') else ''),flush=True); return ok
+def fecha():
+    ruins=[n for n,o in R if not o]; print(f'\n== API {API}: {len(R)-len(ruins)}/{len(R)}',flush=True)
+    open(f'{SAIDA}/resultado.txt','w').write('\n'.join(('ok    ' if o else 'FALHA ')+n for n,o in R)+'\n'); open(f'{SAIDA}/log.txt','w').write('\n'.join(log())); return 1 if ruins else 0

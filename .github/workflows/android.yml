@@ -1,0 +1,75 @@
+name: Android
+on:
+  push:
+    branches: [main, trabalho]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pacote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('**/*.gradle.kts', 'gradle.properties') }}
+          restore-keys: gradle-
+      - name: Compila
+        run: gradle --no-daemon --console=plain :app:assembleTestes :app:bundleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pacote
+          path: |
+            app/build/outputs/apk/testes/*.apk
+            app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+
+  emulador:
+    needs: pacote
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: '35', alvo: google_apis }
+          - { api: '36', alvo: google_apis }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: pacote, path: pacote }
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - run: pip install -q websocket-client
+      - name: Testes no emulador
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.alvo }}
+          arch: x86_64
+          profile: pixel_7
+          ram-size: 4096M
+          disk-size: 6G
+          force-avd-creation: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          disable-animations: false
+          script: bash testes/rodar.sh ${{ matrix.api }}
+      - name: Guarda fotos e resultados
+        if: always()
+        run: |
+          mkdir -p saida && cd saida && git init -q && git config user.name ci && git config user.email ci@users.noreply.github.com
+          git checkout -q -b saida-${{ matrix.api }} && git add -A && git commit -q -m "API ${{ matrix.api }} de ${{ github.sha }}" --allow-empty
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" saida-${{ matrix.api }}

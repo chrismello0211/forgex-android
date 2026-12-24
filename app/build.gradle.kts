@@ -1,0 +1,55 @@
+plugins {
+    id("com.android.application")
+}
+
+android {
+    namespace = "io.github.chrismello0211.forgex"
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = "io.github.chrismello0211.forgex"
+        minSdk = 24
+        targetSdk = 36
+        versionCode = 2
+        versionName = "1.1.0"
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // sem chave aqui: o pacote da loja e' assinado fora do repositorio
+        }
+        // igual ao da loja (mesma reducao de codigo), com a chave de testes e um atalho pros testes do emulador
+        create("testes") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += "release"
+        }
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    androidResources {
+        localeFilters += listOf("pt", "pt-rBR", "en")
+    }
+
+    lint {
+        abortOnError = false
+        checkReleaseBuilds = false
+    }
+}
+
+dependencies {
+    implementation("com.google.androidbrowserhelper:androidbrowserhelper:2.8.0")
+    implementation("androidx.browser:browser:1.10.0")
+    implementation("androidx.core:core-ktx:1.18.0")
+}
