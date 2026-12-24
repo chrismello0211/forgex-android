@@ -16,10 +16,13 @@ import android.os.PowerManager
 import android.os.SystemClock
 import android.util.Log
 import android.widget.RemoteViews
+import androidx.annotation.RequiresApi
 import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationCompat.Metric
 import androidx.core.app.NotificationManagerCompat
 import org.json.JSONException
 import org.json.JSONObject
+import java.time.Instant
 
 /**
  * Descanso entre as series contando na tela bloqueada.
@@ -71,6 +74,7 @@ internal object Descanso {
             .put("sub", j.optString("sub").take(140))
             .put("som", j.optBoolean("som", true))
             .put("vibra", j.optBoolean("vibra", true))
+            .put("m", j.optJSONArray("m") ?: JSONObject.NULL)      // ate 2 pares [valor, rotulo] da proxima serie (Android 17)
             .put("x", j.optJSONObject("x") ?: JSONObject.NULL)
             .put("estado", RODANDO)
         grava(ctx, e)
@@ -183,6 +187,7 @@ internal object Descanso {
             .addAction(0, ctx.getString(R.string.desc_pular), acao(ctx, A_PULA, id))
         if (aoVivo()) {
             b.setRequestPromotedOngoing(true)
+            if (Build.VERSION.SDK_INT >= 37) b.setStyle(medidas(ctx, e, fim))
         } else {
             b.setStyle(NotificationCompat.DecoratedCustomViewStyle())
                 .setCustomContentView(quadro(ctx, e, resta, true))
@@ -199,6 +204,20 @@ internal object Descanso {
 
     /** Android 16 QPR em diante: "atualizacao ao vivo" (tempo na barra de status, topo da tela bloqueada). */
     private fun aoVivo() = Build.VERSION.SDK_INT >= 36 && Build.VERSION.SDK_INT_FULL >= 3_600_001
+
+    /** Android 17+: contagem grande do proprio sistema, com a proxima serie do lado. */
+    @RequiresApi(37)
+    private fun medidas(ctx: Context, e: JSONObject, fim: Long): NotificationCompat.MetricStyle {
+        val st = NotificationCompat.MetricStyle().addMetric(
+            Metric(Metric.TimeDifference.forTimer(Instant.ofEpochMilli(fim), Metric.TimeDifference.FORMAT_CHRONOMETER), ctx.getString(R.string.desc_titulo)),
+        )
+        val m = e.optJSONArray("m") ?: return st
+        for (i in 0 until minOf(2, m.length())) {
+            val par = m.optJSONArray(i) ?: continue
+            st.addMetric(Metric(Metric.FixedText(par.optString(0).take(14)), par.optString(1).take(20)))
+        }
+        return st
+    }
 
     /** Contagem grande, legivel de longe. Fechada, ela ja traz +15 e Pular; aberta, os tres botoes do sistema. */
     private fun quadro(ctx: Context, e: JSONObject, resta: Long, fechada: Boolean): RemoteViews {

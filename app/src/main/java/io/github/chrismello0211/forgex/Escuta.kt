@@ -23,7 +23,11 @@ import androidx.core.app.AppComponentFactory
 internal class Escuta : PostMessageService() {
     private val fila = Handler(Looper.getMainLooper())
 
+    private val original by lazy { IPostMessageService.Stub.asInterface(super.onBind(null)) }
+
     private val porta = object : IPostMessageService.Stub() {
+        override fun getInterfaceVersion(): Int = original.interfaceVersion
+
         override fun onMessageChannelReady(callback: ICustomTabsCallback?, extras: Bundle?) {
             if (doNavegador()) fila.post { Ponte.callback.onMessageChannelReady(extras) }
         }

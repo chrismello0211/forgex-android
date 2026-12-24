@@ -10,7 +10,7 @@ v=espera(lambda:p.js('PORTAS'),40,1,'canal'); print(json.dumps(p.js('EV'),ensure
 confere('canal aberto',v,v); foto('02-canal')
 if not v: sys.exit(fecha())
 confere('app se apresentou',espera(lambda:p.js('EV.some(e=>e.msg&&JSON.parse(e.msg).t==="oi")'),8))
-def desc(seg,id): p.js(f"manda({{t:'desc',id:'{id}',resta:{seg*1000},total:{seg},tit:'Descanso',sub:'Próxima: Supino reto, série 3 de 4 · 80 kg × 8',som:true,vibra:true,x:{{a:1}}}})")
+def desc(seg,id): p.js(f"manda({{t:'desc',id:'{id}',resta:{seg*1000},total:{seg},tit:'Descanso',sub:'Próxima: Supino reto, série 3 de 4 · 80 kg × 8',som:true,vibra:true,m:[['3 de 4','Série'],['80 kg × 8','Próxima']],x:{{a:1}}}})")
 desc(95,'r1'); n=espera(lambda:notifs().get('4101'),8); confere('contagem apareceu',n,n and {k:n[k] for k in n if k!='bruto'})
 confere('site recebeu a confirmacao',espera(lambda:p.js('EV.some(e=>e.msg&&JSON.parse(e.msg).t==="desc-ok"&&JSON.parse(e.msg).ok)'),6))
 sh('cmd','statusbar','expand-notifications'); time.sleep(4); foto('03-central'); sh('cmd','statusbar','collapse'); time.sleep(1)

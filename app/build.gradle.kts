@@ -4,7 +4,7 @@ plugins {
 
 android {
     namespace = "io.github.chrismello0211.forgex"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "io.github.chrismello0211.forgex"
@@ -51,5 +51,5 @@ android {
 dependencies {
     implementation("com.google.androidbrowserhelper:androidbrowserhelper:2.8.0")
     implementation("androidx.browser:browser:1.10.0")
-    implementation("androidx.core:core-ktx:1.18.0")
+    implementation("androidx.core:core-ktx:1.20.0")
 }
