@@ -47,6 +47,9 @@ internal object Ponte {
 
     private fun pr() = app.getSharedPreferences("ponte", Context.MODE_PRIVATE)
 
+    /** Pacote do navegador que abriu o site. */
+    fun navegador(): String? = pr().getString("provedor", null)
+
     val callback = object : CustomTabsCallback() {
         override fun onNavigationEvent(navigationEvent: Int, extras: Bundle?) {
             when (navigationEvent) {
@@ -89,7 +92,7 @@ internal object Ponte {
     }
 
     private fun liga() {
-        val prov = pr().getString("provedor", null) ?: return
+        val prov = navegador() ?: return
         ligando = try {
             CustomTabsClient.bindCustomTabsService(app, prov, conexao)
         } catch (e: RuntimeException) {

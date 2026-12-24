@@ -43,8 +43,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: '35', alvo: google_apis }
-          - { api: '36', alvo: google_apis }
+          - { api: '35', imagem: '35', alvo: google_apis }
+          - { api: '36', imagem: '36', alvo: google_apis }
+          - { api: '36', imagem: '36.1', alvo: google_apis }
+          - { api: '37', imagem: '37.0', alvo: google_apis }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -58,6 +60,7 @@ jobs:
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api }}
+          system-image-api-level: ${{ matrix.imagem }}
           target: ${{ matrix.alvo }}
           arch: x86_64
           profile: pixel_7
@@ -66,10 +69,10 @@ jobs:
           force-avd-creation: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
           disable-animations: false
-          script: bash testes/rodar.sh ${{ matrix.api }}
+          script: bash testes/rodar.sh ${{ matrix.imagem }}
       - name: Guarda fotos e resultados
         if: always()
         run: |
           mkdir -p saida && cd saida && git init -q && git config user.name ci && git config user.email ci@users.noreply.github.com
-          git checkout -q -b saida-${{ matrix.api }} && git add -A && git commit -q -m "API ${{ matrix.api }} de ${{ github.sha }}" --allow-empty
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" saida-${{ matrix.api }}
+          git checkout -q -b saida-${{ matrix.imagem }} && git add -A && git commit -q -m "API ${{ matrix.imagem }} de ${{ github.sha }}" --allow-empty
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" saida-${{ matrix.imagem }}

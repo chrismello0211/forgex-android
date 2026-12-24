@@ -181,7 +181,7 @@ internal object Descanso {
             .addAction(0, ctx.getString(R.string.desc_menos), acao(ctx, A_MENOS, id))
             .addAction(0, ctx.getString(R.string.desc_mais), acao(ctx, A_MAIS, id))
             .addAction(0, ctx.getString(R.string.desc_pular), acao(ctx, A_PULA, id))
-        if (Build.VERSION.SDK_INT >= 36) {
+        if (aoVivo()) {
             b.setRequestPromotedOngoing(true)
         } else {
             b.setStyle(NotificationCompat.DecoratedCustomViewStyle())
@@ -196,6 +196,9 @@ internal object Descanso {
             Log.w(TAG, "sem permissao", ex); false
         }
     }
+
+    /** Android 16 QPR em diante: "atualizacao ao vivo" (tempo na barra de status, topo da tela bloqueada). */
+    private fun aoVivo() = Build.VERSION.SDK_INT >= 36 && Build.VERSION.SDK_INT_FULL >= 3_600_001
 
     /** Contagem grande, legivel de longe. Fechada, ela ja traz +15 e Pular; aberta, os tres botoes do sistema. */
     private fun quadro(ctx: Context, e: JSONObject, resta: Long, fechada: Boolean): RemoteViews {
