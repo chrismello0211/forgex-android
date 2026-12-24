@@ -31,6 +31,7 @@ internal object Ponte {
     private var cliente: CustomTabsClient? = null
     private var sessao: CustomTabsSession? = null
     private var ligando = false
+    private var carregada = false
 
     /** O canal com a pagina esta aberto. */
     var pronta = false
@@ -49,9 +50,10 @@ internal object Ponte {
     val callback = object : CustomTabsCallback() {
         override fun onNavigationEvent(navigationEvent: Int, extras: Bundle?) {
             when (navigationEvent) {
-                NAVIGATION_STARTED -> pronta = false
-                NAVIGATION_FINISHED -> { naTela = true; if (!pronta) pedeCanal() }
-                TAB_SHOWN -> { naTela = true; if (!pronta) pedeCanal() }
+                NAVIGATION_STARTED -> { carregada = false; pronta = false }
+                // so com a pagina pronta: antes disso a porta chega numa pagina que ainda nao escuta e se perde
+                NAVIGATION_FINISHED -> { naTela = true; carregada = true; pedeCanal() }
+                TAB_SHOWN -> { naTela = true; if (carregada && !pronta) pedeCanal() }
                 TAB_HIDDEN -> naTela = false
             }
             Log.d(TAG, "evento $navigationEvent, na tela=$naTela, pronta=$pronta")
@@ -74,6 +76,7 @@ internal object Ponte {
     fun abriu(provedor: String?, id: Int) {
         pr().edit().putString("provedor", provedor).putInt("sessao", id).putLong("quando", System.currentTimeMillis()).apply()
         solta()
+        carregada = false
         liga()
     }
 
@@ -81,6 +84,7 @@ internal object Ponte {
     fun retoma() {
         if (sessao != null || ligando) return
         if (System.currentTimeMillis() - pr().getLong("quando", 0) > 24 * 3600_000L) return
+        carregada = true                     // a pagina ja estava aberta antes deste processo
         liga()
     }
 
@@ -106,7 +110,7 @@ internal object Ponte {
             // com o mesmo numero de sessao o Chrome devolve a que ja esta em uso, sem mexer na pagina
             sessao = client.newSession(callback, pr().getInt("sessao", 0))
             sessao?.validateRelationship(CustomTabsService.RELATION_USE_AS_ORIGIN, ORIGEM, null)
-            pedeCanal()
+            if (carregada) pedeCanal()
         }
 
         override fun onServiceDisconnected(name: ComponentName) {
