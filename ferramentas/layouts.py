@@ -86,6 +86,7 @@ def largo(cl):
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/semana"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
@@ -208,12 +209,12 @@ def pequeno(cl):
         android:textSize="12sp" />
 </LinearLayout>
 '''
-def notif(fechada):
+def notif(fechada, antiga=False):
     bot=lambda i,t,ac: f'''
     <TextView
         android:id="@+id/{i}"
         android:layout_width="wrap_content"
-        android:layout_height="36dp"
+        android:layout_height="{'32dp' if antiga else '36dp'}"
         android:layout_marginStart="8dp"
         android:background="@drawable/n_botao"
         android:contentDescription="@string/{ac}"
@@ -226,7 +227,7 @@ def notif(fechada):
         android:text="@string/{t}"
         android:textColor="@color/marca"
         android:textSize="14sp" />'''
-    tam='26sp' if fechada else '38sp'
+    tam=('21sp' if antiga else '26sp') if fechada else '38sp'
     if fechada:
         return f'''<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout {NS}
@@ -267,7 +268,7 @@ def notif(fechada):
             android:includeFontPadding="false"
             android:maxLines="1"
             android:textAppearance="@android:style/TextAppearance.Material.Notification"
-            android:textSize="13sp" />
+            android:textSize="{'11.5sp' if antiga else '13sp'}" />
     </LinearLayout>
 {bot('mais','desc_mais','desc_mais_acess')}
 {bot('pular','desc_pular','desc_pular_acess')}
@@ -311,4 +312,4 @@ def notif(fechada):
 '''
 open(R+'widget_semana.xml','w').write(largo(0)); open(R+'widget_semana_claro.xml','w').write(largo(1))
 open(R+'widget_pequeno.xml','w').write(pequeno(0)); open(R+'widget_pequeno_claro.xml','w').write(pequeno(1))
-open(R+'notif_descanso.xml','w').write(notif(True)); open(R+'notif_descanso_aberta.xml','w').write(notif(False))
+open(R+'notif_descanso.xml','w').write(notif(True,True)); V=R.replace('layout','layout-v31'); os.makedirs(V,exist_ok=True); open(V+'notif_descanso.xml','w').write(notif(True)); open(R+'notif_descanso_aberta.xml','w').write(notif(False))

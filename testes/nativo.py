@@ -20,6 +20,6 @@ manda(W); s=semana(ms(seg+datetime.timedelta(days=4))); confere('mesma semana: 3
 s=semana(ms(seg+datetime.timedelta(days=7))); confere('segunda seguinte: zera os dias e mantem a sequencia (meta batida)',s['feitos']==0 and s['seq']==6 and sum(s['dias'])==0 and s['hoje']==0,s)
 s=semana(ms(seg+datetime.timedelta(days=15))); confere('duas semanas parado: sequencia zera',s['seq']==0 and s['feitos']==0,s)
 W['n']=2; manda(W); s=semana(ms(seg+datetime.timedelta(days=7))); confere('semana sem bater a meta: sequencia zera na virada',s['seq']==0,s)
-W['n']=3; manda(W); sh('am','start','-n',PKG+'/io.github.chrismello0211.forgex.QuadroActivity'); time.sleep(4); foto('04-tamanhos'); sh('input','swipe','540','1900','540','700','300'); time.sleep(1.2); foto('05-tamanhos-claro')
+W['n']=3; manda(W); acende(); sh('wm','dismiss-keyguard'); time.sleep(1); sh('am','start','-n',PKG+'/io.github.chrismello0211.forgex.QuadroActivity'); time.sleep(4); foto('04-tamanhos'); sh('input','swipe','540','1900','540','700','300'); time.sleep(1.2); foto('05-tamanhos-claro')
 confere('nenhuma queda do app',not any('FATAL' in l for l in adb('logcat','-d','-b','crash').splitlines()))
 sys.exit(fecha())

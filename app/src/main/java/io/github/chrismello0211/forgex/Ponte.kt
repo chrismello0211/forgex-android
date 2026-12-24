@@ -136,20 +136,30 @@ internal object Ponte {
         return r == CustomTabsService.RESULT_SUCCESS
     }
 
-    private fun apresentacao() = JSONObject()
+    private var contado = ""
+
+    /** Conta de novo quem e' o app se a permissao de avisos ou o widget mudaram desde a ultima vez. */
+    fun seMudou() {
+        val agora = resumo()
+        if (agora != contado) envia(apresentacao())
+    }
+
+    private fun resumo() = "${NotificationManagerCompat.from(app).areNotificationsEnabled()} ${SemanaWidget.quantos(app)}"
+
+    private fun apresentacao(): JSONObject { contado = resumo(); return JSONObject()
         .put("t", "oi").put("v", VERSAO)
         .put("app", BuildConfig.VERSION_NAME).put("n", BuildConfig.VERSION_CODE)
         .put("api", Build.VERSION.SDK_INT)
         .put("notif", NotificationManagerCompat.from(app).areNotificationsEnabled())
         .put("widget", SemanaWidget.quantos(app))
         .put("fixa", SemanaWidget.podeFixar(app))
-        .put("desc", Descanso.estado(app) ?: JSONObject.NULL)
+        .put("desc", Descanso.estado(app) ?: JSONObject.NULL) }
 
     private fun recebe(txt: String) {
         val j = try { JSONObject(txt) } catch (_: JSONException) { return }
         when (j.optString("t")) {
             "oi" -> { naTela = j.optBoolean("on", naTela); envia(apresentacao()) }
-            "vis" -> naTela = j.optBoolean("on", naTela)
+            "vis" -> { naTela = j.optBoolean("on", naTela); if (naTela) seMudou() }      // voltou dos ajustes do Android
             "desc" -> Descanso.doSite(app, j)?.let { envia(it) }
             "desc-x" -> Descanso.cancela(app)
             "desc?" -> envia(JSONObject().put("t", "desc").put("e", Descanso.estado(app) ?: JSONObject.NULL))

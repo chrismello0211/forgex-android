@@ -20,7 +20,7 @@
             android:includeFontPadding="false"
             android:maxLines="1"
             android:textColor="@color/marca"
-            android:textSize="26sp" />
+            android:textSize="21sp" />
 
         <TextView
             android:id="@+id/tit"
@@ -37,13 +37,13 @@
             android:includeFontPadding="false"
             android:maxLines="1"
             android:textAppearance="@android:style/TextAppearance.Material.Notification"
-            android:textSize="13sp" />
+            android:textSize="11.5sp" />
     </LinearLayout>
 
     <TextView
         android:id="@+id/mais"
         android:layout_width="wrap_content"
-        android:layout_height="36dp"
+        android:layout_height="32dp"
         android:layout_marginStart="8dp"
         android:background="@drawable/n_botao"
         android:contentDescription="@string/desc_mais_acess"
@@ -60,7 +60,7 @@
     <TextView
         android:id="@+id/pular"
         android:layout_width="wrap_content"
-        android:layout_height="36dp"
+        android:layout_height="32dp"
         android:layout_marginStart="8dp"
         android:background="@drawable/n_botao"
         android:contentDescription="@string/desc_pular_acess"

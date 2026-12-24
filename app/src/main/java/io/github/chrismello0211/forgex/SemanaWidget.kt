@@ -11,8 +11,10 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.util.SizeF
+import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
+import androidx.annotation.RequiresApi
 import org.json.JSONException
 import org.json.JSONObject
 import java.text.SimpleDateFormat
@@ -33,6 +35,10 @@ class SemanaWidget : AppWidgetProvider() {
     }
 
     override fun onAppWidgetOptionsChanged(ctx: Context, m: AppWidgetManager, id: Int, o: Bundle?) = desenha(ctx, m, id)
+
+    override fun onEnabled(ctx: Context) = Ponte.seMudou()
+
+    override fun onDisabled(ctx: Context) = Ponte.seMudou()
 
     override fun onReceive(ctx: Context, i: Intent) {
         super.onReceive(ctx, i)
@@ -135,6 +141,7 @@ class SemanaWidget : AppWidgetProvider() {
                     SizeF(100f, 100f) to pequeno(ctx, s),
                     SizeF(230f, 90f) to largo(ctx, s, false),
                     SizeF(230f, 150f) to largo(ctx, s, true),
+                    SizeF(290f, 192f) to largo(ctx, s, true).also { folga(it) },
                 ))
             } else {
                 val o = m.getAppWidgetOptions(id)
@@ -160,6 +167,20 @@ class SemanaWidget : AppWidgetProvider() {
             v.setOnClickPendingIntent(android.R.id.background, abre(ctx))
             v.setOnClickPendingIntent(R.id.comecar, if (s.emTreino || s.proxId.isEmpty()) abre(ctx) else comeca(ctx, s.proxId))
             return v
+        }
+
+        /** Sobrou espaco: tudo cresce junto (Android 12+). */
+        @RequiresApi(31)
+        internal fun folga(v: RemoteViews) {
+            for (c in CASAS) { v.setViewLayoutWidth(c, 36f, TypedValue.COMPLEX_UNIT_DIP); v.setViewLayoutHeight(c, 36f, TypedValue.COMPLEX_UNIT_DIP) }
+            for (l in LETRAS) v.setTextViewTextSize(l, TypedValue.COMPLEX_UNIT_SP, 12f)
+            for (t in intArrayOf(R.id.resumo, R.id.seq)) v.setTextViewTextSize(t, TypedValue.COMPLEX_UNIT_SP, 14.5f)
+            v.setTextViewTextSize(R.id.prox_rot, TypedValue.COMPLEX_UNIT_SP, 12f)
+            v.setTextViewTextSize(R.id.prox_tit, TypedValue.COMPLEX_UNIT_SP, 17f)
+            v.setTextViewTextSize(R.id.comecar, TypedValue.COMPLEX_UNIT_SP, 15f)
+            v.setViewLayoutHeight(R.id.comecar, 44f, TypedValue.COMPLEX_UNIT_DIP)
+            v.setViewLayoutMargin(R.id.semana, RemoteViews.MARGIN_TOP, 16f, TypedValue.COMPLEX_UNIT_DIP)
+            v.setViewLayoutMargin(R.id.pe, RemoteViews.MARGIN_TOP, 18f, TypedValue.COMPLEX_UNIT_DIP)
         }
 
         internal fun pequeno(ctx: Context, s: Semana): RemoteViews {

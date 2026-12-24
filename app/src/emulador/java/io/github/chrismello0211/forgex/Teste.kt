@@ -46,6 +46,7 @@ class QuadroActivity : Activity() {
             if (antes != null) g.edit().putString("w", antes).commit()
         }
         for (claro in listOf(false, true)) {
+            poe(364, 210, { s -> SemanaWidget.largo(this, s, true).also { if (android.os.Build.VERSION.SDK_INT >= 31) SemanaWidget.folga(it) } }, claro)
             poe(330, 166, { SemanaWidget.largo(this, it, true) }, claro)
             poe(330, 100, { SemanaWidget.largo(this, it, false) }, claro)
             poe(150, 150, { SemanaWidget.pequeno(this, it) }, claro)
