@@ -8,11 +8,13 @@ jobs:
     steps:
       - run: |
           M=https://dl.google.com/dl/android/maven2
-          estaveis(){ curl -s $M/$1/maven-metadata.xml | grep -oE '<version>[^<]+' | sed 's/<version>//' | grep -vE 'alpha|beta|rc' | tail -8 | tr '\n' ' '; echo; }
-          for a in com/android/application/com.android.application.gradle.plugin androidx/core/core-ktx androidx/browser/browser androidx/health/connect/connect-client androidx/appcompat/appcompat androidx/work/work-runtime-ktx; do echo "== $a"; estaveis $a; done
-          echo "== kotlin"; curl -s https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/maven-metadata.xml | grep -oE '<version>[^<]+' | sed 's/<version>//' | grep -vE 'Beta|RC|alpha' | tail -8 | tr '\n' ' '; echo
           mkdir x && cd x
-          curl -s -O $M/com/google/androidbrowserhelper/androidbrowserhelper/2.8.0/androidbrowserhelper-2.8.0.pom && grep -E 'artifactId|<version>' androidbrowserhelper-2.8.0.pom | tr -d ' \n'; echo
-          curl -s -O $M/com/google/androidbrowserhelper/androidbrowserhelper/2.8.0/androidbrowserhelper-2.8.0.aar && unzip -q -o androidbrowserhelper-2.8.0.aar -d abh && unzip -l abh/classes.jar | grep -iE 'SessionProvider|LauncherActivity|PostMessage|Focus|ManageData|NotificationPermission' ; cat abh/AndroidManifest.xml; cat abh/META-INF/com/android/build/gradle/aar-metadata.properties
-          for v in androidx/browser/browser/1.9.0/browser-1.9.0 androidx/browser/browser/1.10.0/browser-1.10.0 androidx/core/core/1.17.0/core-1.17.0 androidx/core/core/1.18.0/core-1.18.0 androidx/core/core/1.19.1/core-1.19.1 androidx/core/core/1.20.0/core-1.20.0 androidx/health/connect/connect-client/1.1.0/connect-client-1.1.0; do echo "-- $v"; curl -s -o a.aar $M/$v.aar; unzip -p a.aar META-INF/com/android/build/gradle/aar-metadata.properties 2>/dev/null | grep -E 'minCompile|minAndroid' | tr '\n' ' '; echo; done
-          ls $ANDROID_HOME/platforms $ANDROID_HOME/build-tools | tr '\n' ' '; ls /usr/lib/jvm; cat /proc/cpuinfo | grep -c processor; free -g | head -2; ls -la /dev/kvm
+          curl -s -O $M/com/google/androidbrowserhelper/androidbrowserhelper/2.8.0/androidbrowserhelper-2.8.0.aar && unzip -q -o androidbrowserhelper-2.8.0.aar -d abh
+          curl -s -O $M/androidx/browser/browser/1.10.0/browser-1.10.0.aar && unzip -q -o browser-1.10.0.aar -d br
+          curl -s -O $M/androidx/core/core/1.18.0/core-1.18.0.aar && unzip -q -o core-1.18.0.aar -d core
+          CP=abh/classes.jar:br/classes.jar:$ANDROID_HOME/platforms/android-36/android.jar
+          P=com.google.androidbrowserhelper.trusted
+          for c in LauncherActivity TwaLauncher SessionStore SharedPreferencesTokenStore LauncherActivityMetadata DelegationService ManageDataLauncherActivity NotificationUtils ShortcutTrampolineActivity; do echo "== $c"; javap -cp $CP -protected $P.$c; done
+          for c in customtabs.CustomTabsSession customtabs.CustomTabsClient customtabs.CustomTabsCallback customtabs.PostMessageService; do echo "== $c"; javap -cp $CP -protected androidx.browser.$c; done
+          echo "== promovida"; javap -cp core/classes.jar:$ANDROID_HOME/platforms/android-36/android.jar -protected 'androidx.core.app.NotificationCompat$Builder' | grep -iE 'promot|critical|chrono|timeout'
+          echo "== res abh"; ls abh/res abh/res/values | head -40; sed -n '1,60p' abh/res/values/values.xml
