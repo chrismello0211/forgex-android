@@ -26,12 +26,12 @@ jobs:
           key: gradle-${{ hashFiles('**/*.gradle.kts', 'gradle.properties') }}
           restore-keys: gradle-
       - name: Compila
-        run: gradle --no-daemon --console=plain :app:assembleTestes :app:bundleRelease
+        run: gradle --no-daemon --console=plain :app:assembleEmulador :app:bundleRelease
       - uses: actions/upload-artifact@v4
         with:
           name: pacote
           path: |
-            app/build/outputs/apk/testes/*.apk
+            app/build/outputs/apk/emulador/*.apk
             app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
 

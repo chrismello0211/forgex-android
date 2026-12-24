@@ -22,10 +22,10 @@ android {
             // sem chave aqui: o pacote da loja e' assinado fora do repositorio
         }
         // igual ao da loja (mesma reducao de codigo), com a chave de testes e um atalho pros testes do emulador
-        create("testes") {
+        create("emulador") {
             initWith(getByName("release"))
             signingConfig = signingConfigs.getByName("debug")
-            matchingFallbacks += "release"
+            matchingFallbacks.add("release")
         }
     }
 
