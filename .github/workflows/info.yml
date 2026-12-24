@@ -7,7 +7,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for a in com/google/androidbrowserhelper/androidbrowserhelper androidx/browser/browser androidx/health/connect/connect-client androidx/core/core-ktx com/android/application/com.android.application.gradle.plugin androidx/work/work-runtime-ktx; do echo "== $a"; curl -s https://dl.google.com/dl/android/maven2/$a/maven-metadata.xml | grep -E '<version>' | tail -6 | tr -d ' \n'; echo; done
-          echo "== kotlin"; curl -s https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/maven-metadata.xml | grep -E '<version>' | tail -6 | tr -d ' \n'; echo
-          ls $ANDROID_HOME/platforms $ANDROID_HOME/build-tools; java -version; gradle -v | head -5
-          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --list 2>/dev/null | grep -E 'system-images;android-(33|34|35|36|37)[^|]*(google_apis|playstore)[^|]*x86_64' | cut -c1-110
+          M=https://dl.google.com/dl/android/maven2
+          estaveis(){ curl -s $M/$1/maven-metadata.xml | grep -oE '<version>[^<]+' | sed 's/<version>//' | grep -vE 'alpha|beta|rc' | tail -8 | tr '\n' ' '; echo; }
+          for a in com/android/application/com.android.application.gradle.plugin androidx/core/core-ktx androidx/browser/browser androidx/health/connect/connect-client androidx/appcompat/appcompat androidx/work/work-runtime-ktx; do echo "== $a"; estaveis $a; done
+          echo "== kotlin"; curl -s https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/maven-metadata.xml | grep -oE '<version>[^<]+' | sed 's/<version>//' | grep -vE 'Beta|RC|alpha' | tail -8 | tr '\n' ' '; echo
+          mkdir x && cd x
+          curl -s -O $M/com/google/androidbrowserhelper/androidbrowserhelper/2.8.0/androidbrowserhelper-2.8.0.pom && grep -E 'artifactId|<version>' androidbrowserhelper-2.8.0.pom | tr -d ' \n'; echo
+          curl -s -O $M/com/google/androidbrowserhelper/androidbrowserhelper/2.8.0/androidbrowserhelper-2.8.0.aar && unzip -q -o androidbrowserhelper-2.8.0.aar -d abh && unzip -l abh/classes.jar | grep -iE 'SessionProvider|LauncherActivity|PostMessage|Focus|ManageData|NotificationPermission' ; cat abh/AndroidManifest.xml; cat abh/META-INF/com/android/build/gradle/aar-metadata.properties
+          for v in androidx/browser/browser/1.9.0/browser-1.9.0 androidx/browser/browser/1.10.0/browser-1.10.0 androidx/core/core/1.17.0/core-1.17.0 androidx/core/core/1.18.0/core-1.18.0 androidx/core/core/1.19.1/core-1.19.1 androidx/core/core/1.20.0/core-1.20.0 androidx/health/connect/connect-client/1.1.0/connect-client-1.1.0; do echo "-- $v"; curl -s -o a.aar $M/$v.aar; unzip -p a.aar META-INF/com/android/build/gradle/aar-metadata.properties 2>/dev/null | grep -E 'minCompile|minAndroid' | tr '\n' ' '; echo; done
+          ls $ANDROID_HOME/platforms $ANDROID_HOME/build-tools | tr '\n' ' '; ls /usr/lib/jvm; cat /proc/cpuinfo | grep -c processor; free -g | head -2; ls -la /dev/kvm
