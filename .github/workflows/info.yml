@@ -9,12 +9,6 @@ jobs:
       - run: |
           M=https://dl.google.com/dl/android/maven2
           mkdir x && cd x
-          curl -s -O $M/com/google/androidbrowserhelper/androidbrowserhelper/2.8.0/androidbrowserhelper-2.8.0.aar && unzip -q -o androidbrowserhelper-2.8.0.aar -d abh
-          curl -s -O $M/androidx/browser/browser/1.10.0/browser-1.10.0.aar && unzip -q -o browser-1.10.0.aar -d br
-          curl -s -O $M/androidx/core/core/1.18.0/core-1.18.0.aar && unzip -q -o core-1.18.0.aar -d core
-          CP=abh/classes.jar:br/classes.jar:$ANDROID_HOME/platforms/android-36/android.jar
-          P=com.google.androidbrowserhelper.trusted
-          for c in LauncherActivity TwaLauncher SessionStore SharedPreferencesTokenStore LauncherActivityMetadata DelegationService ManageDataLauncherActivity NotificationUtils ShortcutTrampolineActivity; do echo "== $c"; javap -cp $CP -protected $P.$c; done
-          for c in customtabs.CustomTabsSession customtabs.CustomTabsClient customtabs.CustomTabsCallback customtabs.PostMessageService; do echo "== $c"; javap -cp $CP -protected androidx.browser.$c; done
-          echo "== promovida"; javap -cp core/classes.jar:$ANDROID_HOME/platforms/android-36/android.jar -protected 'androidx.core.app.NotificationCompat$Builder' | grep -iE 'promot|critical|chrono|timeout'
-          echo "== res abh"; ls abh/res abh/res/values | head -40; sed -n '1,60p' abh/res/values/values.xml
+          for v in 1.18.0 1.19.1 1.20.0; do curl -s -O $M/androidx/core/core/$v/core-$v.aar && unzip -q -o core-$v.aar -d c$v; echo "== $v"; unzip -l c$v/classes.jar | grep -oE 'NotificationCompat\$[A-Za-z$]*(Metric|Progress|Template|Live)[A-Za-z$]*' | sort -u; done
+          for c in $(unzip -l c1.20.0/classes.jar | grep -oE 'NotificationCompat\$Metric[A-Za-z$]*' | sort -u); do echo "-- $c"; javap -cp c1.20.0/classes.jar:$ANDROID_HOME/platforms/android-37.0/android.jar -protected "androidx.core.app.$c"; done
+          echo "== android 37"; for c in 'android.app.Notification$MetricStyle' 'android.app.Notification$Metric' 'android.app.Notification$Metric$TimeDifference'; do javap -cp $ANDROID_HOME/platforms/android-37.0/android.jar -protected $c 2>&1 | head -60; done
