@@ -1,6 +1,7 @@
 """Controle do emulador: adb, fotos, notificacoes e a pagina aberta no Chrome (protocolo de depuracao)."""
 import json, os, re, subprocess, time, urllib.request, xml.etree.ElementTree as ET
 PKG='io.github.chrismello0211.forgex'
+IMAGEM=os.environ.get('IMAGEM','')
 SAIDA=os.environ.get('SAIDA','saida'); os.makedirs(SAIDA,exist_ok=True)
 def sh(*a,t=60,bruto=False):
     r=subprocess.run(['adb','shell',*a],capture_output=True,timeout=t); return r.stdout if bruto else r.stdout.decode('utf-8','replace')

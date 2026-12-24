@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Prepara o emulador e roda os testes. Uso: rodar.sh <api>
 cd "$(dirname "$0")/.." || exit 1
-export SAIDA="$PWD/saida"; mkdir -p "$SAIDA"
+export IMAGEM="$1" SAIDA="$PWD/saida"; mkdir -p "$SAIDA"
 APK=$(ls pacote/apk/emulador/*.apk pacote/*.apk 2>/dev/null | head -1)
 FERR=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
 DIG=$("$FERR/apksigner" verify --print-certs "$APK" | grep -i 'SHA-256' | head -1 | sed 's/.*: *//' | tr a-f A-F | sed 's/../&:/g; s/:$//')

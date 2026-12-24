@@ -18,7 +18,7 @@ sh('cmd','statusbar','expand-notifications'); time.sleep(4); foto('03-central');
 sh('locksettings','set-pin','1234'); apaga(); time.sleep(2); acende(); time.sleep(2.5); foto('04-bloqueada')
 confere('pagina escondida avisou o app',espera(lambda:any('na tela=false' in l for l in log('ForgeXPonte')),5))
 # (o relogio andando impede o uiautomator de "ver" a tela: os botoes sao tocados pela posicao)
-MAIS,PULA={35:((641,695),(813,695)),36:((641,640),(813,640))}.get(API,((641,695),(813,695)))
+MAIS,PULA={'35':((641,695),(813,695)),'36':((641,640),(813,640)),'36.1':((439,751),(601,751))}.get(IMAGEM,((439,751),(601,751)))
 def toque(p): acende(); time.sleep(.8); sh('input','tap',str(p[0]),str(p[1])); time.sleep(1.6)
 toque(MAIS); foto('05-mais15'); confere('botao +15 na tela bloqueada',espera(lambda:p.js('EV.some(e=>e.msg&&JSON.parse(e.msg).t==="desc"&&JSON.parse(e.msg).e&&JSON.parse(e.msg).e.total===110)'),6))
 toque(PULA); foto('06-pulou'); confere('pular na tela bloqueada tira a contagem','4101' not in notifs())

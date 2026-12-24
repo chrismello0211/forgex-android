@@ -46,7 +46,7 @@ jobs:
           - { api: '35', imagem: '35', alvo: google_apis }
           - { api: '36', imagem: '36', alvo: google_apis }
           - { api: '36', imagem: '36.1', alvo: google_apis }
-          - { api: '37', imagem: '37.0', alvo: google_apis }
+          - { api: '37.0', imagem: '37.0', alvo: google_apis }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
