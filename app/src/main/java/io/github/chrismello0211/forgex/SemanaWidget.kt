@@ -198,7 +198,8 @@ class SemanaWidget : AppWidgetProvider() {
         }
 
         private fun comeca(ctx: Context, rid: String): PendingIntent {
-            val url = Uri.parse(SITE).buildUpon().appendQueryParameter("acao", "comecar").appendQueryParameter("r", rid).build()
+            // depois do "#": com o site ja aberto o Chrome so avisa a pagina, sem recarregar
+            val url = Uri.parse(SITE).buildUpon().encodedFragment("comecar=" + Uri.encode(rid)).build()
             val i = Intent(Intent.ACTION_VIEW, url, ctx, LauncherActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             return PendingIntent.getActivity(ctx, 1, i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         }

@@ -72,6 +72,8 @@ internal object Descanso {
             .put("total", j.optInt("total", (resta / 1000).toInt()))
             .put("tit", j.optString("tit").take(80).ifEmpty { ctx.getString(R.string.desc_titulo) })
             .put("sub", j.optString("sub").take(140))
+            .put("av", j.optString("av").take(160))               // texto do aviso do fim
+            .put("ex", j.optString("ex").take(80))                // exercicio da proxima serie
             .put("som", j.optBoolean("som", true))
             .put("vibra", j.optBoolean("vibra", true))
             .put("m", j.optJSONArray("m") ?: JSONObject.NULL)      // ate 2 pares [valor, rotulo] da proxima serie (Android 17)
@@ -187,7 +189,11 @@ internal object Descanso {
             .addAction(0, ctx.getString(R.string.desc_pular), acao(ctx, A_PULA, id))
         if (aoVivo()) {
             b.setRequestPromotedOngoing(true)
-            if (Build.VERSION.SDK_INT >= 37) b.setStyle(medidas(ctx, e, fim))
+            if (Build.VERSION.SDK_INT >= 37) {
+                // a contagem ja vem grande no corpo: o titulo fica pro exercicio
+                if (e.optString("ex").isNotEmpty()) b.setContentTitle(e.optString("ex"))
+                b.setStyle(medidas(ctx, e, fim))
+            }
         } else {
             b.setStyle(NotificationCompat.DecoratedCustomViewStyle())
                 .setCustomContentView(quadro(ctx, e, resta, true))
@@ -240,7 +246,7 @@ internal object Descanso {
             .setSmallIcon(R.drawable.ic_x)
             .setColor(LARANJA)
             .setContentTitle(ctx.getString(R.string.desc_fim))
-            .setContentText(e.optString("sub"))
+            .setContentText(e.optString("av").ifEmpty { e.optString("sub") })
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setPriority(NotificationCompat.PRIORITY_HIGH)

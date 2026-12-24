@@ -22,6 +22,10 @@ class TesteReceiver : BroadcastReceiver() {
             "desc-x" -> Descanso.cancela(ctx)
             "desc?" -> Log.i("ForgeXTeste", "estado ${Descanso.estado(ctx)}")
             "widget" -> SemanaWidget.guarda(ctx, j)
+            "semana" -> {
+                val s = SemanaWidget.semana(ctx, java.util.Calendar.getInstance().apply { timeInMillis = j.getLong("ms") })
+                Log.i("ForgeXTeste", "semana " + JSONObject().put("dias", org.json.JSONArray(s.dias)).put("hoje", s.hoje).put("feitos", s.feitos).put("seq", s.seq))
+            }
         }
     }
 }
