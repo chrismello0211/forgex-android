@@ -9,10 +9,14 @@ echo "apk $APK, digital $DIG"
 SITE="${SITE:-testes/mini}"
 python3 testes/servidor.py "$SITE" 8443 "$DIG" > "$SAIDA/servidor.txt" 2>&1 &
 SRV=$!
+python3 testes/servidor.py "$SITE" 0 "$DIG"
 adb root; sleep 3; adb wait-for-device
+H=$(openssl x509 -inform PEM -subject_hash_old -in /tmp/ca.pem | head -1)
+adb shell mkdir -p /data/misc/user/0/cacerts-added; adb push /tmp/ca.pem /data/misc/user/0/cacerts-added/$H.0
+adb shell "chown -R system:system /data/misc/user/0/cacerts-added; chmod 755 /data/misc/user/0/cacerts-added; chmod 644 /data/misc/user/0/cacerts-added/$H.0; restorecon -R /data/misc/user/0/cacerts-added"
 adb install -r -g "$APK"
 # o Chrome do emulador fala so com a copia local: o endereco de verdade cai aqui, e o resto da internet nao existe
-echo "chrome --disable-fre --no-default-browser-check --no-first-run --ignore-certificate-errors --remote-allow-origins=* --host-resolver-rules=\"MAP chrismello0211.github.io 10.0.2.2:8443,MAP * ~NOTFOUND,EXCLUDE 10.0.2.2\"" > /tmp/linha
+echo "chrome --disable-fre --no-default-browser-check --no-first-run --remote-allow-origins=* --host-resolver-rules=\"MAP chrismello0211.github.io 10.0.2.2:8443,MAP * ~NOTFOUND,EXCLUDE 10.0.2.2\"" > /tmp/linha
 adb push /tmp/linha /data/local/tmp/chrome-command-line; adb shell chmod 644 /data/local/tmp/chrome-command-line
 adb shell am set-debug-app --persistent com.android.chrome
 adb shell am force-stop com.android.chrome

@@ -45,7 +45,7 @@ def notifs():
         o[i]=dict(canal=g(r'channel=([\w.]+)') or g(r"mId='([^']+)'"),flags=g(r'flags=(\S+)'),titulo=g(r'android\.title=\w+ \(([^)]*)\)'),texto=g(r'android\.text=\w+ \(([^)]*)\)'),
             timeout=g(r'timeout=(\S+)') or g(r'mTimeoutAfter=(\d+)'),quando=g(r'when=(\d+)'),crono=g(r'showChronometer=\w+ \((\w+)\)'),promo='PROMOTED_ONGOING' in b or 'promotedOngoing=true' in b,bruto=b[:2500])
     return o
-def log(tag='ForgeX'): return [l for l in adb('logcat','-d','-v','time').splitlines() if tag in l]
+def log(tag='ForgeX'): return [l for l in adb('logcat','-d','-v','time').splitlines() if tag in l and 'StrictMode' not in l]
 class Pagina:
     def __init__(s,parte='treino-gym'):
         import websocket

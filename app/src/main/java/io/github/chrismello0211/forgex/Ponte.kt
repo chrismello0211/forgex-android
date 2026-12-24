@@ -102,6 +102,7 @@ internal object Ponte {
         override fun onCustomTabsServiceConnected(name: ComponentName, client: CustomTabsClient) {
             ligando = false
             cliente = client
+            client.warmup(0)                 // sem isto o Chrome recusa conferir o endereco e nao abre o canal
             // com o mesmo numero de sessao o Chrome devolve a que ja esta em uso, sem mexer na pagina
             sessao = client.newSession(callback, pr().getInt("sessao", 0))
             sessao?.validateRelationship(CustomTabsService.RELATION_USE_AS_ORIGIN, ORIGEM, null)
