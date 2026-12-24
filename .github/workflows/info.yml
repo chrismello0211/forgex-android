@@ -1,0 +1,13 @@
+name: info
+on:
+  push:
+    branches: [info]
+jobs:
+  info:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for a in com/google/androidbrowserhelper/androidbrowserhelper androidx/browser/browser androidx/health/connect/connect-client androidx/core/core-ktx com/android/application/com.android.application.gradle.plugin androidx/work/work-runtime-ktx; do echo "== $a"; curl -s https://dl.google.com/dl/android/maven2/$a/maven-metadata.xml | grep -E '<version>' | tail -6 | tr -d ' \n'; echo; done
+          echo "== kotlin"; curl -s https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/maven-metadata.xml | grep -E '<version>' | tail -6 | tr -d ' \n'; echo
+          ls $ANDROID_HOME/platforms $ANDROID_HOME/build-tools; java -version; gradle -v | head -5
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --list 2>/dev/null | grep -E 'system-images;android-(33|34|35|36|37)[^|]*(google_apis|playstore)[^|]*x86_64' | cut -c1-110
