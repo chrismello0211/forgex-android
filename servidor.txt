@@ -1,0 +1,113 @@
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /treino-gym/ HTTP/1.1" 200 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /treino-gym/icon-192.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/logo-word.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/exercicios.json HTTP/1.1" 200 -
+[srv] "GET /treino-gym/manifest.webmanifest HTTP/1.1" 200 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /treino-gym/logo-forgex.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/icon-192.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/apple-touch-icon.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/sw.js HTTP/1.1" 200 -
+[srv] "GET /treino-gym/ HTTP/1.1" 304 -
+[srv] "GET /treino-gym/index.html HTTP/1.1" 200 -
+[srv] "GET /treino-gym/exercicios.json HTTP/1.1" 304 -
+[srv] "GET /treino-gym/manifest.webmanifest HTTP/1.1" 304 -
+[srv] "GET /treino-gym/privacidade.html HTTP/1.1" 200 -
+[srv] "GET /treino-gym/termos.html HTTP/1.1" 200 -
+[srv] "GET /treino-gym/excluir-conta.html HTTP/1.1" 200 -
+[srv] "GET /treino-gym/icon-512.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/icon-192.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/icon-maskable-512.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/badge-96.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/apple-touch-icon.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/logo-forgex.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/logo-forgex-claro.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/logo-word.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/logo-word-claro.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/exercicios.json HTTP/1.1" 200 -
+[srv] "GET /treino-gym/ HTTP/1.1" 200 -
+[srv] "GET /treino-gym/icon-192.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/logo-word.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/exercicios.json?v=1798165181573 HTTP/1.1" 200 -
+[srv] "GET /treino-gym/icon-192.png HTTP/1.1" 304 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /treino-gym/apple-touch-icon.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/manifest.webmanifest HTTP/1.1" 304 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__supino-reto-com-halteres.webp HTTP/1.1" 404 -
+[srv] "GET /treino-gym/sw.js HTTP/1.1" 304 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__supino-reto-com-halteres.webp?r=1798165193728 HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__supino-reto-com-halteres.webp?r=1798165193730 HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__supino-reto-com-halteres.webp?r=1798165193734 HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__supino-reto-com-halteres.webp?r=1798165193731 HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__supino-reto-com-halteres.webp?r=1798165193736 HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__supino-reto-com-halteres.webp?r=1798165193737 HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/grupos/corpo-frente.webp HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__crucifixo-com-cabo-declinado.webp HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__supino-reto-com-halteres.webp HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/grupos/corpo-costas.webp HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/triceps__triceps.webp HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__supino-reto-com-halteres.webp?r=1798165201978 HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/triceps__triceps.webp?r=1798165202033 HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__crucifixo-com-cabo-declinado.webp?r=1798165201978 HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/grupos/corpo-frente.webp HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/grupos/corpo-costas.webp HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/grupos/corpo-frente.webp HTTP/1.1" 404 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/funcional__puxada-ajoelhada-com-banda-de-resistencia.webp HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/costas__remada-aberta-no-banco-inclinada-pega-supinada.webp HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/grupos/corpo-frente.webp HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/grupos/corpo-costas.webp HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/funcional__puxada-ajoelhada-com-banda-de-resistencia.webp?r=1798165356714 HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/costas__remada-aberta-no-banco-inclinada-pega-supinada.webp?r=1798165356811 HTTP/1.1" 404 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /treino-gym/ HTTP/1.1" 200 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /treino-gym/icon-192.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/logo-word.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/exercicios.json?v=1798165192141 HTTP/1.1" 200 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /treino-gym/manifest.webmanifest HTTP/1.1" 304 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/grupos/corpo-costas.webp HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/grupos/corpo-frente.webp HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/funcional__puxada-ajoelhada-com-banda-de-resistencia.webp HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/costas__remada-aberta-no-banco-inclinada-pega-supinada.webp HTTP/1.1" 404 -
+[srv] "GET /treino-gym/sw.js HTTP/1.1" 304 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/funcional__puxada-ajoelhada-com-banda-de-resistencia.webp?r=1798165401046 HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/funcional__puxada-ajoelhada-com-banda-de-resistencia.webp?r=1798165401045 HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/costas__remada-aberta-no-banco-inclinada-pega-supinada.webp?r=1798165401051 HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/costas__remada-aberta-no-banco-inclinada-pega-supinada.webp?r=1798165401056 HTTP/1.1" 404 -
