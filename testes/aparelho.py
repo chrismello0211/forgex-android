@@ -4,11 +4,14 @@ PKG='io.github.chrismello0211.forgex'
 IMAGEM=os.environ.get('IMAGEM','')
 SAIDA=os.environ.get('SAIDA','saida'); os.makedirs(SAIDA,exist_ok=True)
 def sh(*a,t=60,bruto=False):
-    r=subprocess.run(['adb','shell',*a],capture_output=True,timeout=t); return r.stdout if bruto else r.stdout.decode('utf-8','replace')
+    try: r=subprocess.run(['adb','shell',*a],capture_output=True,timeout=t)
+    except subprocess.TimeoutExpired: print('  (adb demorou)',' '.join(a)[:80],flush=True); return b'' if bruto else ''
+    return r.stdout if bruto else r.stdout.decode('utf-8','replace')
 def adb(*a,t=180): r=subprocess.run(['adb',*a],capture_output=True,timeout=t); return (r.stdout+r.stderr).decode('utf-8','replace')
 API=int(sh('getprop','ro.build.version.sdk').strip() or 0)
 def foto(nome):
-    b=subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True,timeout=60).stdout
+    try: b=subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True,timeout=60).stdout
+    except subprocess.TimeoutExpired: print('  (foto demorou)',nome,flush=True); return
     open(f'{SAIDA}/{nome}.png','wb').write(b); print('  foto',nome,len(b),flush=True)
 def espera(f,t=20,passo=.4,oque=''):
     fim=time.time()+t

@@ -34,6 +34,12 @@ jobs:
             app/build/outputs/apk/emulador/*.apk
             app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
+      - name: Guarda o pacote da loja (sem assinatura) no ramo "pacote"
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p /tmp/p && cp app/build/outputs/bundle/release/*.aab /tmp/p/ForgeX-sem-assinatura.aab && cp app/build/outputs/mapping/release/mapping.txt /tmp/p/ && cd /tmp/p && sha256sum *.aab > sha256.txt
+          git init -q && git config user.name ci && git config user.email ci@users.noreply.github.com && git checkout -q -b pacote && git add -A && git commit -q -m "Pacote de ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" pacote
 
   emulador:
     needs: pacote

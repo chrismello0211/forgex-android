@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Prepara o emulador e roda os testes. Uso: rodar.sh <api>
 cd "$(dirname "$0")/.." || exit 1
+# nada fica pendurado: emulador travado vira falha com registro, nao espera sem fim
+adb(){ timeout 150 "$ANDROID_HOME/platform-tools/adb" "$@"; local r=$?; [ $r = 124 ] && echo "adb travou: $*"; return $r; }
 export IMAGEM="$1" SAIDA="$PWD/saida"; mkdir -p "$SAIDA"
 APK=$(ls pacote/apk/emulador/*.apk pacote/*.apk 2>/dev/null | head -1)
 FERR=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
@@ -31,7 +33,7 @@ adb shell svc power stayon false
 adb shell settings put system screen_off_timeout 600000
 sleep 25                                              # o sistema recem-ligado ainda esta se arrumando
 curl -sk --resolve chrismello0211.github.io:8443:127.0.0.1 https://chrismello0211.github.io:8443/.well-known/assetlinks.json; echo
-python3 testes/"$TESTE".py; R=$?
+timeout 1100 python3 testes/"$TESTE".py; R=$?
 adb logcat -d -v time > "$SAIDA/logcat.txt" 2>/dev/null; tail -c 3000000 "$SAIDA/logcat.txt" > "$SAIDA/l" && mv "$SAIDA/l" "$SAIDA/logcat.txt"
 kill $SRV
 exit $R

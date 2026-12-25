@@ -6,3 +6,4 @@ local.properties
 *.aab
 *.apk
 signing-key-info.txt
+__pycache__/
