@@ -1,0 +1,5 @@
+ok    saude: instalou e abriu na tela de boas-vindas, sem perguntar nada
+ok    saude: entrou e a folha aparece sozinha
+ok    saude: com o descanso na tela bloqueada, e o lembrete de fora
+ok    Conexao Saude marcada
+ok    depois dos avisos, a explicacao da Conexao Saude (com o conserto)
