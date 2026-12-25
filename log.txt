@@ -1,0 +1,13 @@
+12-25 05:40:09.310 D/AlphabeticIndexCompat( 1364): computeSectionName: cs: ForgeX sectionName: F
+12-25 05:40:12.520 D/ForgeXPonte( 3789): evento 6, na tela=false, pronta=true
+12-25 05:40:12.612 D/AlphabeticIndexCompat( 1364): computeSectionName: cs: ForgeX sectionName: F
+12-25 05:40:12.657 D/ForgeXPonte( 3789): evento 5, na tela=true, pronta=true
+12-25 05:40:12.951 D/ForgeXPonte( 3789): pediu canal: true
+12-25 05:40:14.038 D/ForgeXPonte( 3789): canal aberto
+12-25 05:40:14.512 D/ForgeXPonte( 3789): relacao 1 com https://chrismello0211.github.io: true
+12-25 05:40:15.172 D/AlphabeticIndexCompat( 1364): computeSectionName: cs: ForgeX sectionName: F
+12-25 05:40:20.366 D/AlphabeticIndexCompat( 1364): computeSectionName: cs: ForgeX sectionName: F
+12-25 05:40:27.823 D/ForgeXPonte( 3789): evento 1, na tela=true, pronta=true
+12-25 05:40:27.858 D/ForgeXPonte( 3789): evento 4, na tela=true, pronta=true
+12-25 05:40:31.283 D/ForgeXPonte( 3789): evento 6, na tela=false, pronta=true
+12-25 05:40:38.761 D/ForgeXPonte( 3789): evento 5, na tela=true, pronta=true
