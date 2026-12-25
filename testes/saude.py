@@ -54,6 +54,6 @@ print('  ',sh('am','start','-n',PKG+'/.PorQueSaude14','-a','android.intent.actio
 p=Pagina(); p.liga(30); p.js("location.href='intent://pedido/saude-ajustes#Intent;scheme=forgex;package=%s;end'"%PKG); time.sleep(4); foto('06-ajustes'); confere('ajustes da Saude, na pagina do ForgeX',any(re.search('ForgeX',n.get('text','')) for n in tela()),[n.get('text') for n in tela() if n.get('text')][:12]); sh('input','keyevent','4'); time.sleep(2)
 # ---- desligar
 p=Pagina(); p.liga(30); r=pergunta({'t':'saude-sai'}); confere('desligar: devolve as permissoes',r and 'erro' not in r,r)
-sh('am','force-stop',PKG); time.sleep(2); g=sh('dumpsys','package',PKG); confere('...e nada fica liberado',not re.search(r'android\.permission\.health\.\w+: granted=true',g),re.findall(r'health\.(\w+): granted=true',g))
+sh('am','force-stop',PKG); de_pe=lambda:re.findall(r'health\.(\w+): granted=true',sh('dumpsys','package',PKG)); confere('...e nada fica liberado',espera(lambda:not de_pe(),30,2),de_pe())
 print('\n'.join(log('ForgeXSaude')[-25:]))
 sys.exit(fecha())

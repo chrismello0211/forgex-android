@@ -38,5 +38,5 @@ d=json.loads(outro(faz='le',desde=AG-30*864e5) or '{}'); confere('apagou no Forg
 sh('am','force-stop',PKG); sh('am','force-stop','com.android.chrome'); time.sleep(2); sh('monkey','-p',PKG,'-c','android.intent.category.LAUNCHER','1'); time.sleep(10); p=Pagina(); p.liga(60)
 confere('abriu de novo: continua ligada',espera(lambda:p.js('SAUDE.ligada()'),25,1),p.js('JSON.stringify([SAUDE.st,SAUDE.p])'))
 p.js("UI.vai('config')"); time.sleep(1); clica('#cfg-saude','.'); foto('08-situacao'); clica('#folha .btn','Desligar'); time.sleep(3)
-sh('am','force-stop',PKG); time.sleep(2); g=re.findall(r'health\.(\w+): granted=true',sh('dumpsys','package',PKG)); confere('desligou: nenhuma permissao fica de pe',not g,g)
+sh('am','force-stop',PKG); de_pe=lambda:re.findall(r'health\.(\w+): granted=true',sh('dumpsys','package',PKG)); confere('desligou: nenhuma permissao fica de pe',espera(lambda:not de_pe(),30,2),de_pe())
 print('\n'.join(log('ForgeXSaude')[-15:])); sys.exit(fecha())

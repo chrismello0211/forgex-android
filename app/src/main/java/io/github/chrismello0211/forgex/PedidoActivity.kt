@@ -78,7 +78,7 @@ class PedidoActivity : Activity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) = saudeRespondida()
 
     private fun saudeRespondida() {
-        Saude.conta(this)
+        Saude.conta(this, true)
         finish()
     }
 
@@ -89,7 +89,7 @@ class PedidoActivity : Activity() {
             // vazio nao e' recusa: o Android interrompeu a tela (memoria curta, outra janela por cima). Pede mais uma vez
             if (grantResults.isEmpty() && !tentou) { tentou = true; window.decorView.postDelayed({ if (!isFinishing) saude() }, 600); return }
             // recusou de vez em outra ocasiao: o Android responde na hora, sem perguntar. So resta a tela da Saude
-            if (grantResults.none { it == PackageManager.PERMISSION_GRANTED } && ms < 400) saudeAjustes()
+            if (grantResults.none { it == PackageManager.PERMISSION_GRANTED } && ms < 1000) saudeAjustes()
             saudeRespondida(); return
         }
         val sim = grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED

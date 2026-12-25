@@ -72,15 +72,15 @@ internal object Saude {
         } catch (e: RuntimeException) { Log.w(TAG, "estado", e); "sem" }
     }
 
-    /** Conta pro site o que esta liberado agora. */
-    fun conta(ctx: Context) {
+    /** Conta pro site o que esta liberado agora. "resposta": acabou de voltar da tela de permissao. */
+    fun conta(ctx: Context, resposta: Boolean = false) {
         val st = estado(ctx)
         if (st != "ok") { responde(JSONObject().put("t", "saude").put("st", st)); return }
         faz("saude", JSONObject()) {
             val tem = cliente(ctx).permissionController.getGrantedPermissions()
             val p = JSONObject()
             (grava + le).forEach { (k, v) -> p.put(k, v in tem) }
-            JSONObject().put("t", "saude").put("st", "ok").put("p", p)
+            JSONObject().put("t", "saude").put("st", "ok").put("p", p).put("resposta", resposta)
         }
     }
 

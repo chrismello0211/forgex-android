@@ -7,6 +7,13 @@ def concede():
         r=sh('pm','grant',OUTRO,'android.permission.health.'+x)
         if r.strip(): print('  grant',x,r.strip()[:200])
 def outro(**k):
+    """Pede ao testador. No primeiro uso a Conexao Saude do emulador as vezes responde com erro passageiro: tenta de novo."""
+    for _ in range(3):
+        r=_outro(**k)
+        if r and not r.startswith('erro'): return r
+        print('  (testador)',r[:120]); time.sleep(3)
+    return r
+def _outro(**k):
     adb('logcat','-c','Testador:*'); j=base64.b64encode(json.dumps(k).encode()).decode()
     sh('am','start','-W','-n',OUTRO+'/.TelaActivity','--es','j',j)
     l=espera(lambda:[x for x in log('Testador') if k['faz']+' ' in x],25,.5,'resposta do testador')
