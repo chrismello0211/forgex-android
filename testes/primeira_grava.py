@@ -29,7 +29,7 @@ def entra(p,nome):
     p.js(SIMULA); p.js("(()=>{ document.querySelector('.boas-vindas input').value='Bia'; [...document.querySelectorAll('button')].find(b=>b.textContent==='Começar sem conta').click(); return 1; })()")
     ok=espera(lambda:p.js(FOLHA)=='Ative os avisos',15,.4); time.sleep(1.2); foto(nome+'-0-folha'); confere(nome+': entrou e a folha aparece sozinha',ok,p.js(FOLHA)); confere(nome+': com o descanso na tela bloqueada, e o lembrete de fora',json.loads(p.js(LINHAS))[:3]==['Notificações: Ligado','Resumo semanal: Ligado','Descanso na tela bloqueada: Ligado'],p.js(LINHAS))
 DB='/data/data/com.android.chrome/app_chrome/Default/Local\\ Storage/leveldb'
-def gravou(k): return sum(int(x) for x in re.findall(r'(?m)^(\\d+)$',sh('sh','-c',"'cat %s/* | grep -a -o %s | wc -l'"%(DB,k)))) 
+def gravou(k): return sum(int(x) for x in re.findall(r'(?m)^(\d+)\s*$',sh('sh','-c',"'cat %s/* | grep -a -o %s | wc -l'"%(DB,k)))) 
 for volta,sai in enumerate(('fica','casa','recentes')):
     p=do_zero(); entra(p,'v%d'%volta); toca('^Ativar$',10); q=perguntas(SIM,'v%d-p'%volta); e=json.loads(p.js(EST)); t0=time.time(); print('=====',sai,'| perguntas',len(q),'| push',e['push'],'| resumo',e['resumo'],flush=True)
     print('   ainda no app:',[(round(time.time()-t0,1),gravou('tg_pushDev'),gravou('tg_perfil'),gravou('tg_ativa1')) for _ in range(3) if not time.sleep(1)],flush=True)
