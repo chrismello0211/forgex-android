@@ -36,6 +36,10 @@ adb shell settings put global stay_on_while_plugged_in 0
 adb shell svc power stayon false
 adb shell settings put system screen_off_timeout 600000
 sleep 25                                              # o sistema recem-ligado ainda esta se arrumando
+# nos primeiros segundos o Android reinicia a tela da Conexao Saude, e um pedido feito ali volta recusado sem ninguem tocar
+if [ "${TESTE#saude}" != "$TESTE" ]; then
+  for i in $(seq 1 45); do adb logcat -d 2>/dev/null | grep -q "change com.google.android.healthconnect.controller\|Delete local export files completed" && break; sleep 3; done; sleep 20
+fi
 curl -sk --resolve chrismello0211.github.io:8443:127.0.0.1 https://chrismello0211.github.io:8443/.well-known/assetlinks.json; echo
 timeout 1100 python3 testes/"$TESTE".py; R=$?
 adb logcat -d -v time > "$SAIDA/logcat.txt" 2>/dev/null; tail -c 3000000 "$SAIDA/logcat.txt" > "$SAIDA/l" && mv "$SAIDA/l" "$SAIDA/logcat.txt"
