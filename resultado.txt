@@ -1,0 +1,20 @@
+ok    sim: instalou e abriu na tela de boas-vindas, sem perguntar nada
+ok    sim: entrou e a folha aparece sozinha
+ok    sim: com o descanso na tela bloqueada, e o lembrete de fora
+ok    achou o botao Ativar
+ok    permitiu: notificacoes, resumo e descanso ligados; lembrete nao
+ok    uma pergunta so
+ok    o descanso ja vai pra tela bloqueada, sem outra pergunta
+ok    abriu de novo: nao pergunta mais, e tudo continua ligado
+ok    nao: instalou e abriu na tela de boas-vindas, sem perguntar nada
+ok    nao: entrou e a folha aparece sozinha
+ok    nao: com o descanso na tela bloqueada, e o lembrete de fora
+ok    recusou a pergunta do Android
+ok    recusou: o ForgeX percebe, explica e nao faz outra pergunta
+ok    mudou de ideia em Ajustes: pergunta de novo e liga
+ok    saude: instalou e abriu na tela de boas-vindas, sem perguntar nada
+ok    saude: entrou e a folha aparece sozinha
+ok    saude: com o descanso na tela bloqueada, e o lembrete de fora
+ok    Conexao Saude marcada
+ok    depois dos avisos, a explicacao da Conexao Saude
+ok    ...e a tela de permissao do Android abriu
