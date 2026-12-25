@@ -1,0 +1,15 @@
+ok    abriu o site no Chrome
+ok    a ponte ligou, e o app diz que tem a Conexao Saude
+ok    Ajustes: Conexao Saude desligada
+ok    tela do Android com os pedidos do ForgeX
+ok    chave de permitir tudo
+ok    botao de confirmar
+ok    liberou: o site liga na hora
+ok    o peso e a gordura da balanca entraram nas Medicoes
+ok    o app confirmou o treino
+ok    detalhe do treino: batimentos e calorias do relogio
+ok    outro app ve o treino, com o nome e o resumo
+ok    ...e nenhum treino antigo foi mandado sem pedir
+ok    apagou no ForgeX: some de la
+ok    abriu de novo: continua ligada
+ok    desligou: nenhuma permissao fica de pe
