@@ -1,0 +1,28 @@
+ok    abriu o site no Chrome
+ok    a ponte ligou com o site de verdade
+ok    app novo comeca sem permissao de avisos
+ok    convite aberto
+ok    permitiu: o app avisa o site
+ok    marcar a serie pos a contagem na central
+ok    o app confirmou pro site
+ok    +15 na tela bloqueada mudou o site
+ok    pular na tela bloqueada fechou a barra do site
+ok    ...e a contagem saiu
+ok    fim avisou com a tela apagada
+ok    canal do fim com o som do ForgeX e vibracao
+ok    de volta: barra fechada e sem aviso sobrando
+ok    (os Termos abriram por cima)
+ok    a contagem continua na central
+ok    voltou dos Termos: a ponte liga de novo sozinha
+ok    ...e o +15 daqui chega na tela bloqueada
+ok    voltar pelo icone nao recarrega o site
+ok    pular no site tira da central
+ok    o Android ofereceu colocar o widget
+ok    widget colocado na tela inicial
+ok    o site soube que o widget entrou
+ok    widget com a semana, a sequencia e o proximo treino
+ok    Comecar do widget abriu o treino certo sem recarregar
+ok    widget mostra o treino em andamento
+ok    Comecar com o app fechado abre direto no treino
+ok    a ponte liga nessa abertura tambem
+ok    nenhuma queda do app
