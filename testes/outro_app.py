@@ -15,7 +15,11 @@ def outro(**k):
 def libera_tudo():
     """Na tela do Android: boas-vindas (se tiver), Permitir tudo, Permitir."""
     if toca(r'^(Começar|Get started)$',4): print('  boas-vindas da Conexao Saude'); time.sleep(4); foto('02b-permissao')      # primeira vez, nas versoes mais antigas
-    nos=tela(); print('  tela:',[n.get('text') for n in nos if n.get('text')][:40])
+    nos=tela()
+    if not any(re.search('Permitir|Allow',n.get('text','')) for n in nos):       # nao abriu: o que o Android disse
+        for l in adb('logcat','-d','-v','time').splitlines():
+            if re.search(r'ForgeXSaude|healthconnect|PedidoActivity|GrantPermission|RequestPermission|PermissionsActivity|permissioncontroller|AndroidRuntime|am_|ANR',l,re.I) and not re.search(r'chromium|cr_',l): print('   >',l[:330])
+    print('  tela:',[n.get('text') for n in nos if n.get('text')][:40])
     def liga_tudo():
         # "Permitir tudo" e' uma chave no alto da lista
         q=acha(r'^(Permitir (tudo|todos)|Allow all)',tela())

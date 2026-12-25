@@ -5,7 +5,7 @@ from aparelho import *
 from outro_app import *
 print('Android',API,'| Chrome',(re.search(r'versionName=(\S+)',sh('dumpsys','package','com.android.chrome')) or ['','?'])[1],flush=True)
 sh('pm','grant',PKG,'android.permission.POST_NOTIFICATIONS'); acende(); sh('wm','dismiss-keyguard')
-concede(); AG=int(time.time()*1000)
+adb('logcat','-G','16M'); concede(); AG=int(time.time()*1000)
 print('  balanca:',outro(faz='peso',em=AG-26*3600_000,kg=80.4,pct=18.2)); print('  relogio:',outro(faz='treino',ini=AG-200*60_000,fim=AG-80*60_000,ka=620,kt=804),outro(faz='hora',ini=AG-6*3600_000,fim=AG,ka=2400))
 adb('logcat','-c')
 sh('monkey','-p',PKG,'-c','android.intent.category.LAUNCHER','1'); time.sleep(12); foto('01-abriu')

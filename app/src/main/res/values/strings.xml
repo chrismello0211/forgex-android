@@ -24,7 +24,7 @@
 
     <!-- Saude do Android -->
     <string name="politica_url" translatable="false">https://chrismello0211.github.io/treino-gym/privacidade.html#saude-android</string>
-    <string name="saude_titulo">O ForgeX e a Saúde do Android</string>
+    <string name="saude_titulo">O ForgeX e a Conexão Saúde</string>
     <string name="saude_texto">O que o ForgeX grava:\n• os treinos que você termina (nome, início e fim)\n• o peso e a gordura corporal que você registra nas Medições\n\nO que o ForgeX lê:\n• peso e gordura corporal da sua balança, para pôr nas suas Medições\n• batimentos e calorias do seu relógio no horário de um treino, para mostrar no detalhe dele. Isso fica só neste aparelho.\n\nNada é vendido, usado em anúncios nem mostrado para outras pessoas. Você escolhe o que liberar e pode desligar quando quiser.</string>
     <string name="saude_politica">Política de privacidade</string>
     <string name="saude_fechar">Fechar</string>
