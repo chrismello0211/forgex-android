@@ -1,0 +1,8 @@
+12-25 06:18:42.452 I/ForgeXTeste( 7438): resposta {"t":"desc-ok","id":"n1","ok":true}
+12-25 06:18:55.117 I/ForgeXTeste( 7438): resposta {"t":"desc-ok","id":"n2","ok":true}
+12-25 06:19:09.117 D/ForgeXDescanso( 7438): acabou, atraso 4 ms, app na tela=false
+12-25 06:19:14.265 I/ForgeXTeste( 7438): resposta {"t":"desc-ok","id":"n3","ok":true}
+12-25 06:19:47.762 I/ForgeXTeste( 7438): semana {"dias":[1,0,1,1,0,0,0],"hoje":4,"feitos":3,"seq":6}
+12-25 06:19:48.609 I/ForgeXTeste( 7438): semana {"dias":[0,0,0,0,0,0,0],"hoje":0,"feitos":0,"seq":6}
+12-25 06:19:49.452 I/ForgeXTeste( 7438): semana {"dias":[0,0,0,0,0,0,0],"hoje":1,"feitos":0,"seq":0}
+12-25 06:19:50.345 I/ForgeXTeste( 7438): semana {"dias":[0,0,0,0,0,0,0],"hoje":0,"feitos":0,"seq":0}

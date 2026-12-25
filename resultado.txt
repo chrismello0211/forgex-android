@@ -1,0 +1,10 @@
+ok    contagem apareceu
+ok    fim avisou com a tela apagada
+ok    uma vez so (alarme e prazo chegam juntos)
+ok    cancelar tira tudo
+ok    ...e nada toca depois
+ok    mesma semana: 3 dias, 6 semanas
+ok    segunda seguinte: zera os dias e mantem a sequencia (meta batida)
+ok    duas semanas parado: sequencia zera
+ok    semana sem bater a meta: sequencia zera na virada
+ok    nenhuma queda do app
