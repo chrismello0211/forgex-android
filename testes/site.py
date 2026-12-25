@@ -42,7 +42,7 @@ confere('de volta: barra fechada e sem aviso sobrando',espera(lambda:p.js('DESC.
 p.js("DESC.inicia(80,'Supino',CORE.proximoPasso(S.ativo.ex,0))"); time.sleep(1.2); p.js("window.open('termos.html','_blank')"); time.sleep(5); foto('09b-termos')
 confere('(os Termos abriram por cima)',p.js('document.hidden')); confere('a contagem continua na central','4101' in notifs())
 sh('input','keyevent','4'); time.sleep(3.5); foto('09c-voltou-dos-termos')
-confere('voltou dos Termos: a ponte liga de novo sozinha',not p.js('document.hidden') and espera(lambda:p.js("(DESC.ajusta(15), true)") and time.sleep(1.2) is None and re.search(r'1M|2M|PT',str((notifs().get('4101') or {}).get('timeout'))) and p.js('DESC.nat'),12),nat())
+p.js('DESC.ajusta(15)'); time.sleep(1.5); confere('voltou dos Termos: a ponte liga de novo sozinha',not p.js('document.hidden') and p.js('DESC.nat && !DESC._surdo'),nat())
 q0=p.js('Math.round(DESC.fim)'); q1=(notifs().get('4101') or {}).get('quando'); confere('...e o +15 daqui chega na tela bloqueada',q1 and abs(int(q1)-q0)<1500,(q0,q1)); p.js('DESC.para()'); time.sleep(1)
 # ---- contagem com outro app na frente
 p.js("DESC.inicia(75,'Supino',CORE.proximoPasso(S.ativo.ex,0))"); time.sleep(1.5); sh('input','keyevent','3'); time.sleep(3); foto('10-outro-app')

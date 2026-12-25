@@ -5,6 +5,9 @@ import android.content.Context
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
 import android.util.Log
 import androidx.browser.customtabs.CustomTabsCallback
 import androidx.browser.customtabs.CustomTabsClient
@@ -56,8 +59,8 @@ internal object Ponte {
                 // So com a pagina pronta: antes disso a porta chega numa pagina que ainda nao escuta e se perde. O comeco
                 // de uma navegacao nao conta: abrir uma tela do app pelo site tambem "navega", e o Chrome cancela.
                 NAVIGATION_FINISHED -> { naTela = true; carregada = true; pronta = false; pedeCanal() }
-                TAB_SHOWN -> { naTela = true; if (carregada && !pronta) pedeCanal() }
-                TAB_HIDDEN -> naTela = false
+                TAB_SHOWN -> { naTela = true; voltou() }
+                TAB_HIDDEN -> { naTela = false; sumiuEm = SystemClock.elapsedRealtime() }
             }
             Log.d(TAG, "evento $navigationEvent, na tela=$naTela, pronta=$pronta")
         }
@@ -122,6 +125,23 @@ internal object Ponte {
         }
     }
 
+    /**
+     * A pagina voltou pra tela. Se ela sumiu e voltou no mesmo instante, foi troca de aba (abriu os Termos por cima e
+     * fechou), e nesse caso o Chrome nao refaz a conversa com a pagina de baixo. Nos outros, a pagina da sinal sozinha
+     * ("vis"); se nao der, a conversa caiu e e' refeita.
+     */
+    private fun voltou() {
+        if (!carregada) return
+        ouviu = false
+        fila.removeCallbacks(confere)
+        fila.postDelayed(confere, if (SystemClock.elapsedRealtime() - sumiuEm < 500) 250 else 1500)
+    }
+
+    private val fila = Handler(Looper.getMainLooper())
+    private val confere = Runnable { if (naTela && !ouviu) pedeCanal() }
+    private var sumiuEm = 0L
+    private var ouviu = false
+
     private fun pedeCanal() {
         val s = sessao ?: return
         val ok = s.requestPostMessageChannel(ORIGEM, ORIGEM, Bundle())
@@ -157,6 +177,7 @@ internal object Ponte {
 
     private fun recebe(txt: String) {
         val j = try { JSONObject(txt) } catch (_: JSONException) { return }
+        ouviu = true
         when (j.optString("t")) {
             "oi" -> { naTela = j.optBoolean("on", naTela); envia(apresentacao()) }
             "vis" -> { naTela = j.optBoolean("on", naTela); if (naTela) seMudou() }      // voltou dos ajustes do Android
