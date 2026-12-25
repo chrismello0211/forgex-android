@@ -2,7 +2,7 @@
 import json, sys, time
 from aparelho import *
 print('Android',API,'| Chrome',(re.search(r'versionName=(\S+)',sh('dumpsys','package','com.android.chrome')) or ['','?'])[1],flush=True)
-MAIS,PULA={'35':((641,695),(813,695)),'36':((641,640),(813,640)),'36.1':((439,824),(601,824)),'37.0':((540,801),(865,801))}.get(IMAGEM,((641,695),(813,695)))
+MAIS,PULA={'35':((641,695),(813,695)),'36':((641,640),(813,640)),'36.1':((439,824),(601,824)),'37.0':((540,876),(848,876))}.get(IMAGEM,((641,695),(813,695)))
 acende(); sh('wm','dismiss-keyguard'); adb('logcat','-c')
 sh('monkey','-p',PKG,'-c','android.intent.category.LAUNCHER','1'); time.sleep(10)
 p=Pagina(); confere('abriu o site no Chrome',p.liga(90))
