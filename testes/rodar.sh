@@ -3,7 +3,10 @@
 cd "$(dirname "$0")/.." || exit 1
 # nada fica pendurado: emulador travado vira falha com registro, nao espera sem fim
 adb(){ timeout 150 "$ANDROID_HOME/platform-tools/adb" "$@"; local r=$?; [ $r = 124 ] && echo "adb travou: $*"; return $r; }
-export IMAGEM="$1" SAIDA="$PWD/saida"; mkdir -p "$SAIDA"
+export IMAGEM="$1" SAIDA="$PWD/saida"
+# segunda tentativa: guarda o que a primeira deixou, pra dar pra investigar
+[ -f "$SAIDA/logcat.txt" ] && { mv "$SAIDA" "$PWD/antes"; mkdir -p "$SAIDA"; mv "$PWD/antes" "$SAIDA/primeira"; }
+mkdir -p "$SAIDA"
 APK=$(ls pacote/apk/emulador/*.apk pacote/*.apk 2>/dev/null | head -1)
 FERR=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
 DIG=$("$FERR/apksigner" verify --print-certs "$APK" | grep -i 'SHA-256' | head -1 | sed 's/.*: *//' | tr a-f A-F | sed 's/../&:/g; s/:$//')

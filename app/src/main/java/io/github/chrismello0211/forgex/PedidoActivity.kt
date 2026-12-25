@@ -8,6 +8,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import android.provider.Settings
+import android.util.Log
 import androidx.core.app.NotificationManagerCompat
 import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.PermissionController
@@ -45,6 +46,8 @@ class PedidoActivity : Activity() {
     }
 
     // ---- Saude
+    private var tentou = false
+
     private fun saude() {
         when (Saude.estado(this)) {
             "ok" -> {
@@ -81,8 +84,12 @@ class PedidoActivity : Activity() {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         if (requestCode == 2) {
+            val ms = SystemClock.elapsedRealtime() - quando
+            Log.i("ForgeXSaude", "pedido respondido em $ms ms: ${grantResults.count { it == PackageManager.PERMISSION_GRANTED }} de ${grantResults.size}")
+            // vazio nao e' recusa: o Android interrompeu a tela (memoria curta, outra janela por cima). Pede mais uma vez
+            if (grantResults.isEmpty() && !tentou) { tentou = true; window.decorView.postDelayed({ if (!isFinishing) saude() }, 600); return }
             // recusou de vez em outra ocasiao: o Android responde na hora, sem perguntar. So resta a tela da Saude
-            if (grantResults.none { it == PackageManager.PERMISSION_GRANTED } && SystemClock.elapsedRealtime() - quando < 400) saudeAjustes()
+            if (grantResults.none { it == PackageManager.PERMISSION_GRANTED } && ms < 400) saudeAjustes()
             saudeRespondida(); return
         }
         val sim = grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED
