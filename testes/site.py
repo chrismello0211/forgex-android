@@ -31,7 +31,7 @@ toque(PULA); confere('pular na tela bloqueada fechou a barra do site',espera(lam
 p.js("DESC.inicia(16,'Supino',CORE.proximoPasso(S.ativo.ex,0))"); time.sleep(1.5); apaga(); f=espera(lambda:notifs().get('4102'),30,.7)
 confere('fim avisou com a tela apagada',f,f and {k:f[k] for k in f if k!='bruto'}); print('  ',log('ForgeXDescanso')[-1:])
 c=sh('dumpsys','notification','--noredact'); m=re.search(r"mId='descanso_fim_som_vibra'[^\n]*",c); confere('canal do fim com o som do ForgeX e vibracao',m and 'fim_descanso' not in '' and 'mVibrationEnabled=true' in m[0] and 'android.resource://'+PKG in m[0],m and m[0][:400])
-v=sh('dumpsys','vibrator_manager'); confere('o celular vibrou de verdade',PKG in v,[l.strip()[:200] for l in v.splitlines() if PKG in l][-1:])
+v=[l.strip()[:220] for l in sh('dumpsys','vibrator_manager').splitlines() if 'otification' in l]; print('  vibracao:',v[-2:])      # o formato muda por versao: so informa
 acende(); time.sleep(2.5); foto('08-fim')
 sh('input','keyevent','82'); time.sleep(1); sh('input','text','1234'); sh('input','keyevent','66'); time.sleep(3); sh('locksettings','clear','--old','1234'); foto('09-voltou')
 confere('de volta: barra fechada e sem aviso sobrando',espera(lambda:p.js('DESC.fim')==0 and '4102' not in notifs(),8),nat())

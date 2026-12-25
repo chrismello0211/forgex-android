@@ -70,6 +70,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
+                android:importantForAccessibility="no"
                 android:text="S"
                 android:textColor="@color/w_txt2_claro"
                 android:textSize="11sp" />
@@ -94,6 +95,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
+                android:importantForAccessibility="no"
                 android:text="T"
                 android:textColor="@color/w_txt2_claro"
                 android:textSize="11sp" />
@@ -118,6 +120,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
+                android:importantForAccessibility="no"
                 android:text="Q"
                 android:textColor="@color/w_txt2_claro"
                 android:textSize="11sp" />
@@ -142,6 +145,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
+                android:importantForAccessibility="no"
                 android:text="Q"
                 android:textColor="@color/w_txt2_claro"
                 android:textSize="11sp" />
@@ -166,6 +170,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
+                android:importantForAccessibility="no"
                 android:text="S"
                 android:textColor="@color/w_txt2_claro"
                 android:textSize="11sp" />
@@ -190,6 +195,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
+                android:importantForAccessibility="no"
                 android:text="S"
                 android:textColor="@color/w_txt2_claro"
                 android:textSize="11sp" />
@@ -214,6 +220,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
+                android:importantForAccessibility="no"
                 android:text="D"
                 android:textColor="@color/w_txt2_claro"
                 android:textSize="11sp" />

@@ -20,6 +20,7 @@ def largo(cl):
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
+                android:importantForAccessibility="no"
                 android:text="{l}"
                 android:textColor="@color/w_txt2{s}"
                 android:textSize="11sp" />

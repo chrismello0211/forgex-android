@@ -160,6 +160,7 @@ class SemanaWidget : AppWidgetProvider() {
                 v.setImageViewResource(CASAS[i], casa(s, i))
                 v.setTextColor(LETRAS[i], if (i == s.hoje) (if (s.claro) 0xFF101114.toInt() else 0xFFFFFFFF.toInt()) else (if (s.claro) 0xFF6B7280.toInt() else 0xFF8B95A3.toInt()))
             }
+            v.setContentDescription(R.id.semana, lidos(ctx, s))
             v.setViewVisibility(R.id.pe, if (alto) View.VISIBLE else View.GONE)
             if (!alto) {                                                     // uma linha so: menos respiro pros circulos caberem
                 val d = ctx.resources.displayMetrics.density
@@ -209,6 +210,13 @@ class SemanaWidget : AppWidgetProvider() {
                 s.feitos >= s.meta -> ctx.getString(R.string.w_meta_ok, s.feitos, s.meta)
                 else -> ctx.getString(R.string.w_meta, s.feitos, s.meta)
             }
+        }
+
+        /** Os circulos em palavras, pra quem usa leitor de tela. */
+        private fun lidos(ctx: Context, s: Semana): String {
+            val nomes = ctx.resources.getStringArray(R.array.w_dias)
+            val feitos = (0..6).filter { s.dias[it] > 0 }.joinToString(", ") { nomes[it] }
+            return if (feitos.isEmpty()) ctx.getString(R.string.w_semana) else ctx.getString(R.string.w_treinou, feitos)
         }
 
         private fun casa(s: Semana, i: Int): Int = when {

@@ -35,6 +35,16 @@
     <string name="w_abrir">Abrir</string>
     <string name="w_comecar">Começar</string>
     <string name="w_continuar">Continuar</string>
+    <string name="w_treinou">Treinou: %1$s</string>
+    <string-array name="w_dias">
+        <item>segunda</item>
+        <item>terça</item>
+        <item>quarta</item>
+        <item>quinta</item>
+        <item>sexta</item>
+        <item>sábado</item>
+        <item>domingo</item>
+    </string-array>
     <plurals name="w_na_semana" tools:ignore="MissingQuantity">
         <item quantity="one">%d treino na semana</item>
         <item quantity="other">%d treinos na semana</item>

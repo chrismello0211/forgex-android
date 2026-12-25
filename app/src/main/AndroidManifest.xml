@@ -128,7 +128,7 @@
             tools:ignore="ExportedService">
             <meta-data
                 android:name="android.support.customtabs.trusted.SMALL_ICON"
-                android:resource="@drawable/ic_x" />
+                android:resource="@drawable/ic_aviso" />
             <intent-filter>
                 <action android:name="android.support.customtabs.trusted.TRUSTED_WEB_ACTIVITY_SERVICE" />
                 <category android:name="android.intent.category.DEFAULT" />
