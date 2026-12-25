@@ -50,6 +50,29 @@ def notifs():
             timeout=g(r'timeout=(\S+)') or g(r'mTimeoutAfter=(\d+)'),quando=g(r'when=(\d+)'),crono=g(r'showChronometer=\w+ \((\w+)\)'),promo='PROMOTED_ONGOING' in b or 'promotedOngoing=true' in b,bruto=b[:2500])
     return o
 def log(tag='ForgeX'): return [l for l in adb('logcat','-d','-v','time').splitlines() if tag in l and 'StrictMode' not in l]
+def cartao():
+    """Topo e base do cartao claro da contagem na tela bloqueada, medidos na foto (o relogio andando impede ler a tela)."""
+    import io
+    from PIL import Image
+    b=subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True,timeout=60).stdout
+    i=Image.open(io.BytesIO(b)).convert('RGB'); q=[]; ini=None
+    for y in range(60,i.height):
+        r,g,z=i.getpixel((74,y)); claro=min(r,g,z)>222
+        if claro and ini is None: ini=y
+        if not claro and ini is not None: q.append((y-ini,ini,y)); ini=None
+    return max(q)[1:] if q and max(q)[0]>90 else None
+def botoes():
+    """(+15, Pular) na tela bloqueada, conforme o desenho de cada Android."""
+    ant=None
+    for _ in range(8):                                  # espera a tela parar de se mexer
+        acende(); time.sleep(.7); c=cartao()
+        if c and c==ant: break
+        ant=c
+    if not c: print('  (cartao nao encontrado)',flush=True); return ((540,800),(850,800))
+    t,b=c
+    if IMAGEM.startswith('37'): return ((540,b-88),(848,b-88))
+    if IMAGEM=='36.1': return ((439,b-76),(601,b-76))
+    return ((641,(t+b)//2),(813,(t+b)//2))
 class Pagina:
     def __init__(s,parte='treino-gym'):
         import websocket

@@ -2,7 +2,6 @@
 import json, sys, time
 from aparelho import *
 print('Android',API,'| Chrome',(re.search(r'versionName=(\S+)',sh('dumpsys','package','com.android.chrome')) or ['','?'])[1],flush=True)
-MAIS,PULA={'35':((641,695),(813,695)),'36':((641,640),(813,640)),'36.1':((439,824),(601,824)),'37.0':((540,876),(848,876))}.get(IMAGEM,((641,695),(813,695)))
 acende(); sh('wm','dismiss-keyguard'); adb('logcat','-c')
 sh('monkey','-p',PKG,'-c','android.intent.category.LAUNCHER','1'); time.sleep(10)
 p=Pagina(); confere('abriu o site no Chrome',p.liga(90))
@@ -17,8 +16,8 @@ if not p.js('NATIVO.on()'):
 def nat(): return p.ws and p.js('JSON.stringify({info:NATIVO.info,nat:DESC.nat,fim:DESC.fim,total:DESC.total,tela:UI.telaAtual,ativo:S.ativo&&S.ativo.titulo})')
 # ---- permissao (Android 13+): o convite aparece ao comecar o treino
 sem=p.js('NATIVO.info.notif===false'); confere('app novo comeca sem permissao de avisos',sem)
-p.js("ATIVO.comeca('r1')"); time.sleep(2.5); foto('02-convite')
-confere('convite aberto',p.js("document.querySelector('#folha').classList.contains('on')"))
+p.js("ATIVO.comeca('r1')"); cv=espera(lambda:p.js("document.querySelector('#folha').classList.contains('on')"),12); time.sleep(1); foto('02-convite')
+confere('convite aberto',cv)
 p.js("[...document.querySelectorAll('#folha .btn-p')].find(b=>b.textContent==='Permitir').click()"); time.sleep(3); foto('03-permissao')
 nos=tela(); print('  dialogo:',[n.get('text') for n in nos if n.get('text')][:8]); toca(r'^(Permitir|Allow)$',8); time.sleep(2.5)
 confere('permitiu: o app avisa o site',espera(lambda:p.js('NATIVO.podeDesc()'),10),nat()); foto('04-treino')
@@ -28,8 +27,8 @@ marca(0); n=espera(lambda:notifs().get('4101'),8); confere('marcar a serie pos a
 confere('o app confirmou pro site',espera(lambda:p.js('DESC.nat'),5)); time.sleep(1.5); foto('05-serie-marcada')
 sh('locksettings','set-pin','1234'); apaga(); time.sleep(2); acende(); time.sleep(2.5); foto('06-bloqueada')
 def toque(q): acende(); time.sleep(.8); sh('input','tap',str(q[0]),str(q[1])); time.sleep(1.6)
-t0=p.js('DESC.total'); toque(MAIS); foto('07-mais15'); confere('+15 na tela bloqueada mudou o site',espera(lambda:p.js('DESC.total')==t0+15,6),(t0,p.js('DESC.total')))
-toque(PULA); confere('pular na tela bloqueada fechou a barra do site',espera(lambda:p.js('DESC.fim')==0,6)); confere('...e a contagem saiu','4101' not in notifs())
+t0=p.js('DESC.total'); toque(botoes()[0]); foto('07-mais15'); confere('+15 na tela bloqueada mudou o site',espera(lambda:p.js('DESC.total')==t0+15,6),(t0,p.js('DESC.total')))
+toque(botoes()[1]); confere('pular na tela bloqueada fechou a barra do site',espera(lambda:p.js('DESC.fim')==0,6)); confere('...e a contagem saiu','4101' not in notifs())
 # ---- fim com a tela apagada: som e vibracao
 p.js("DESC.inicia(16,'Supino',CORE.proximoPasso(S.ativo.ex,0))"); time.sleep(1.5); apaga(); f=espera(lambda:notifs().get('4102'),30,.7)
 confere('fim avisou com a tela apagada',f,f and {k:f[k] for k in f if k!='bruto'}); print('  ',log('ForgeXDescanso')[-1:])
