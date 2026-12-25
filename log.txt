@@ -1,0 +1,86 @@
+12-25 02:19:39.799 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:19:44.398 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:19:46.613 D/ForgeXPonte( 4326): relacao 1 com https://chrismello0211.github.io: true
+12-25 02:19:46.850 D/ForgeXPonte( 4326): evento 5, na tela=true, pronta=false
+12-25 02:19:47.013 D/ForgeXPonte( 4326): evento 1, na tela=true, pronta=false
+12-25 02:19:54.242 D/ForgeXPonte( 4326): pediu canal: true
+12-25 02:19:54.242 D/ForgeXPonte( 4326): evento 2, na tela=true, pronta=false
+12-25 02:19:55.619 D/ForgeXPonte( 4326): relacao 1 com https://chrismello0211.github.io: true
+12-25 02:19:55.620 D/ForgeXPonte( 4326): canal aberto
+12-25 02:19:56.110 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:01.203 D/ForgeXPonte( 4326): evento 6, na tela=false, pronta=true
+12-25 02:20:01.204 D/ForgeXPonte( 4326): evento 5, na tela=true, pronta=true
+12-25 02:20:01.270 D/ForgeXPonte( 4326): evento 1, na tela=true, pronta=true
+12-25 02:20:01.543 D/ForgeXPonte( 4326): evento 1, na tela=true, pronta=true
+12-25 02:20:03.476 D/ForgeXPonte( 4326): pediu canal: true
+12-25 02:20:03.476 D/ForgeXPonte( 4326): evento 2, na tela=true, pronta=false
+12-25 02:20:03.578 D/ForgeXPonte( 4326): canal aberto
+12-25 02:20:03.669 D/ForgeXPonte( 4326): relacao 1 com https://chrismello0211.github.io: true
+12-25 02:20:03.907 D/ForgeXPonte( 4326): pediu canal: true
+12-25 02:20:03.907 D/ForgeXPonte( 4326): evento 2, na tela=true, pronta=false
+12-25 02:20:04.340 D/ForgeXPonte( 4326): canal aberto
+12-25 02:20:04.350 D/ForgeXPonte( 4326): relacao 1 com https://chrismello0211.github.io: true
+12-25 02:20:06.900 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:09.616 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:12.155 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:12.707 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:12.707 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:13.855 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:13.857 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:16.118 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:17.512 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:18.842 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:19.785 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:19.904 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:19.904 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:19.951 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:19.951 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:20.028 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:20.028 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:21.278 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:22.137 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:22.962 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:23.069 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:23.069 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:23.137 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:23.139 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:23.139 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:23.892 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:24.017 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:24.022 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:24.487 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:25.379 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:25.521 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:25.523 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:26.407 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:26.442 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:26.445 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:26.872 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:26.956 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:26.956 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:28.046 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:29.008 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:29.149 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:29.149 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:30.329 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:31.195 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:31.628 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:32.022 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:32.412 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:32.762 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:32.805 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:32.805 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:32.845 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:32.845 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:32.891 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:32.891 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:32.921 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:32.921 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:32.954 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:32.954 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:33.076 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:33.077 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:33.702 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F
+12-25 02:20:33.837 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:33.838 D/AlphabeticalAppsList( 2372): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 02:20:35.096 D/AlphabeticIndexCompat( 2372): computeSectionName: cs: ForgeX sectionName: F

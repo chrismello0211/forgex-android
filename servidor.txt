@@ -1,0 +1,53 @@
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /treino-gym/ HTTP/1.1" 200 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /treino-gym/icon-192.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/logo-word.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/exercicios.json HTTP/1.1" 200 -
+[srv] "GET /treino-gym/manifest.webmanifest HTTP/1.1" 200 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /treino-gym/apple-touch-icon.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/icon-192.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/logo-forgex.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/sw.js HTTP/1.1" 200 -
+[srv] "GET /treino-gym/index.html HTTP/1.1" 200 -
+[srv] "GET /treino-gym/ HTTP/1.1" 304 -
+[srv] "GET /treino-gym/exercicios.json HTTP/1.1" 304 -
+[srv] "GET /treino-gym/manifest.webmanifest HTTP/1.1" 304 -
+[srv] "GET /treino-gym/privacidade.html HTTP/1.1" 200 -
+[srv] "GET /treino-gym/termos.html HTTP/1.1" 200 -
+[srv] "GET /treino-gym/excluir-conta.html HTTP/1.1" 200 -
+[srv] "GET /treino-gym/icon-192.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/icon-512.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/icon-maskable-512.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/badge-96.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/apple-touch-icon.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/logo-forgex.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/logo-word-claro.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/logo-word.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/logo-forgex-claro.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/exercicios.json HTTP/1.1" 304 -
+[srv] "GET /treino-gym/privacidade.html HTTP/1.1" 304 -
+[srv] "GET /treino-gym/ HTTP/1.1" 200 -
+[srv] code 404, message File not found
+[srv] "GET /favicon.ico HTTP/1.1" 404 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /treino-gym/icon-192.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/logo-word.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/exercicios.json?v=1798165195593 HTTP/1.1" 200 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /treino-gym/icon-192.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/apple-touch-icon.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/manifest.webmanifest HTTP/1.1" 304 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__supino-reto-com-halteres.webp HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__supino-reto-com-halteres.webp?r=1798165205726 HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__supino-reto-com-halteres.webp?r=1798165205725 HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__supino-reto-com-halteres.webp?r=1798165205734 HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__supino-reto-com-halteres.webp?r=1798165205735 HTTP/1.1" 404 -
+[srv] "GET /treino-gym/sw.js HTTP/1.1" 304 -
