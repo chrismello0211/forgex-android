@@ -1,0 +1,20 @@
+12-25 04:59:47.833 D/ForgeXPonte( 5261): evento 5, na tela=true, pronta=false
+12-25 04:59:48.048 D/ForgeXPonte( 5261): relacao 1 com https://chrismello0211.github.io: false
+12-25 04:59:48.060 D/ForgeXPonte( 5261): evento 1, na tela=true, pronta=false
+12-25 04:59:49.470 D/ForgeXPonte( 5261): pediu canal: true
+12-25 04:59:49.470 D/ForgeXPonte( 5261): evento 2, na tela=true, pronta=false
+12-25 04:59:50.094 D/ForgeXPonte( 5261): relacao 1 com https://chrismello0211.github.io: false
+12-25 05:00:04.797 D/ForgeXPonte( 5261): evento 1, na tela=true, pronta=false
+12-25 05:00:05.389 D/ForgeXPonte( 5261): pediu canal: true
+12-25 05:00:05.390 D/ForgeXPonte( 5261): evento 2, na tela=true, pronta=false
+12-25 05:00:05.777 D/ForgeXPonte( 5261): relacao 1 com https://chrismello0211.github.io: false
+12-25 05:00:22.215 D/ForgeXPonte( 5261): evento 6, na tela=false, pronta=false
+12-25 05:00:22.931 D/ForgeXPonte( 5261): evento 5, na tela=true, pronta=false
+12-25 05:00:24.605 D/ForgeXPonte( 5261): pediu canal: true
+12-25 05:00:24.719 D/ForgeXPonte( 5261): relacao 1 com https://chrismello0211.github.io: false
+12-25 05:00:32.241 D/ForgeXPonte( 5587): pediu canal: true
+12-25 05:00:32.265 D/ForgeXPonte( 5587): relacao 1 com https://chrismello0211.github.io: false
+12-25 05:00:32.271 D/ForgeXPonte( 5587): relacao 1 com https://chrismello0211.github.io: false
+12-25 05:00:32.610 D/ForgeXPonte( 5587): evento 5, na tela=true, pronta=false
+12-25 05:00:34.180 D/ForgeXPonte( 5587): pediu canal: true
+12-25 05:00:34.256 D/ForgeXPonte( 5587): relacao 1 com https://chrismello0211.github.io: false

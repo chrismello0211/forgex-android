@@ -1,0 +1,10 @@
+ok    abriu o site no Chrome
+ok    e o site de hoje, sem a parte nova
+ok    tela cheia, sem barra de endereco
+ok    funciona: comeca o treino
+ok    ...e o descanso do site conta como antes
+ok    ...sem a contagem do app, que ainda nao tem com quem falar
+ok    saiu e voltou: a mesma pagina
+ok    o Android fechou o app: abre de novo normal
+ok    nao fica insistindo na conversa
+ok    nenhum erro fatal

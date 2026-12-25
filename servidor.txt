@@ -1,0 +1,76 @@
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /treino-gym/ HTTP/1.1" 200 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /treino-gym/icon-192.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/logo-word.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/exercicios.json HTTP/1.1" 200 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /treino-gym/logo-forgex.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/manifest.webmanifest HTTP/1.1" 200 -
+[srv] "GET /treino-gym/apple-touch-icon.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/icon-192.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/sw.js HTTP/1.1" 200 -
+[srv] "GET /treino-gym/index.html HTTP/1.1" 200 -
+[srv] "GET /treino-gym/ HTTP/1.1" 304 -
+[srv] "GET /treino-gym/exercicios.json HTTP/1.1" 304 -
+[srv] "GET /treino-gym/manifest.webmanifest HTTP/1.1" 304 -
+[srv] "GET /treino-gym/privacidade.html HTTP/1.1" 200 -
+[srv] "GET /treino-gym/termos.html HTTP/1.1" 200 -
+[srv] "GET /treino-gym/excluir-conta.html HTTP/1.1" 200 -
+[srv] "GET /treino-gym/icon-512.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/icon-maskable-512.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/icon-192.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/apple-touch-icon.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/logo-forgex-claro.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/logo-forgex.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/logo-word.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/logo-word-claro.png HTTP/1.1" 200 -
+[srv] "GET /treino-gym/exercicios.json HTTP/1.1" 200 -
+[srv] "GET /treino-gym/ HTTP/1.1" 200 -
+[srv] "GET /treino-gym/icon-192.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/logo-word.png HTTP/1.1" 304 -
+[srv] "GET /treino-gym/exercicios.json?v=1798174789319 HTTP/1.1" 200 -
+[srv] "GET /treino-gym/icon-192.png HTTP/1.1" 304 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /treino-gym/manifest.webmanifest HTTP/1.1" 304 -
+[srv] "GET /treino-gym/apple-touch-icon.png HTTP/1.1" 304 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__supino-reto-com-halteres.webp HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__supino-reto-com-halteres.webp?r=1798174807099 HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__supino-reto-com-halteres.webp?r=1798174807100 HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__supino-reto-com-halteres.webp?r=1798174807101 HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__supino-reto-com-halteres.webp?r=1798174807102 HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__supino-reto-com-halteres.webp?r=1798174807106 HTTP/1.1" 404 -
+[srv] "GET /treino-gym/sw.js HTTP/1.1" 304 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/grupos/corpo-frente.webp HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/grupos/corpo-costas.webp HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__supino-reto-com-halteres.webp HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__crucifixo-com-cabo-declinado.webp HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/triceps__triceps.webp HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__crucifixo-com-cabo-declinado.webp?r=1798174813773 HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/triceps__triceps.webp?r=1798174813810 HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/g/peito__supino-reto-com-halteres.webp?r=1798174813811 HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/grupos/corpo-frente.webp HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/grupos/corpo-frente.webp HTTP/1.1" 404 -
+[srv] code 404, message File not found
+[srv] "GET /treino-gym/grupos/corpo-costas.webp HTTP/1.1" 404 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
