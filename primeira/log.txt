@@ -1,0 +1,9 @@
+12-25 05:36:35.538 D/ForgeXPonte( 3599): evento 6, na tela=false, pronta=true
+12-25 05:36:35.648 D/ForgeXPonte( 3599): evento 5, na tela=true, pronta=true
+12-25 05:36:35.971 D/ForgeXPonte( 3599): pediu canal: true
+12-25 05:36:36.125 D/ForgeXPonte( 3599): canal aberto
+12-25 05:36:36.146 D/ForgeXPonte( 3599): relacao 1 com https://chrismello0211.github.io: true
+12-25 05:36:52.002 D/ForgeXPonte( 3599): evento 1, na tela=true, pronta=true
+12-25 05:36:52.084 D/ForgeXPonte( 3599): evento 4, na tela=true, pronta=true
+12-25 05:36:56.647 D/ForgeXPonte( 3599): evento 6, na tela=false, pronta=true
+12-25 05:37:02.480 D/ForgeXPonte( 3599): evento 5, na tela=true, pronta=true

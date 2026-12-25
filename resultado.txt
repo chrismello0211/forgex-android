@@ -1,0 +1,25 @@
+ok    abriu o site no Chrome
+ok    canal aberto
+ok    o app conta que o aparelho tem a Saude
+ok    antes: nada liberado
+ok    sem permissao: nao le e nao quebra
+ok    sem permissao: nao grava, e avisa
+ok    tela do Android com os pedidos do ForgeX
+ok    chave de permitir tudo
+ok    botao de confirmar
+ok    o site soube na hora o que foi liberado
+ok    le o peso e a gordura da balanca
+ok    le batimentos do treino
+ok    ...e as calorias, com o nome de quem mediu
+ok    horario sem relogio nenhum: nao inventa numero
+ok    grava treino, peso e gordura; o registro torto fica de fora sozinho
+ok    outro app ve o treino do ForgeX
+ok    ...e o peso e a gordura
+ok    manda de novo: atualiza; e apaga um
+ok    ...sem duplicar
+ok    o que o ForgeX gravou nao volta pra ele
+ok    apagou aqui, apaga la
+ok    explicacao do uso, com a politica
+ok    ajustes da Saude, na pagina do ForgeX
+ok    desligar: devolve as permissoes
+ok    ...e nada fica liberado
