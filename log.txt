@@ -1,0 +1,12 @@
+12-25 05:39:56.126 D/ForgeXPonte( 3859): evento 6, na tela=false, pronta=true
+12-25 05:39:57.030 D/ForgeXPonte( 3859): evento 5, na tela=true, pronta=true
+12-25 05:39:58.441 D/AlphabeticIndexCompat( 1355): computeSectionName: cs: ForgeX sectionName: F
+12-25 05:40:05.193 D/AlphabeticIndexCompat( 1355): computeSectionName: cs: ForgeX sectionName: F
+12-25 05:40:06.082 D/AlphabeticIndexCompat( 1355): computeSectionName: cs: ForgeX sectionName: F
+12-25 05:40:06.708 D/AlphabeticIndexCompat( 1355): computeSectionName: cs: ForgeX sectionName: F
+12-25 05:40:09.419 D/AlphabeticIndexCompat( 1355): computeSectionName: cs: ForgeX sectionName: F
+12-25 05:40:09.429 D/AlphabeticIndexCompat( 1355): computeSectionName: cs: ForgeX sectionName: F
+12-25 05:40:15.234 D/ForgeXPonte( 3859): evento 1, na tela=true, pronta=true
+12-25 05:40:15.287 D/ForgeXPonte( 3859): evento 4, na tela=true, pronta=true
+12-25 05:40:19.431 D/ForgeXPonte( 3859): evento 6, na tela=false, pronta=true
+12-25 05:40:26.005 D/ForgeXPonte( 3859): evento 5, na tela=true, pronta=true
