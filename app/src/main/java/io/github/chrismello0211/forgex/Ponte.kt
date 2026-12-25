@@ -127,17 +127,19 @@ internal object Ponte {
 
     /**
      * A pagina voltou pra tela. Se ela sumiu e voltou no mesmo instante, foi troca de aba (abriu os Termos por cima e
-     * fechou), e nesse caso o Chrome nao refaz a conversa com a pagina de baixo. Nos outros, a pagina da sinal sozinha
-     * ("vis"); se nao der, a conversa caiu e e' refeita.
+     * fechou): a pagina de baixo ainda consegue falar, mas o Chrome manda as respostas pra aba que fechou. O canal e'
+     * sempre refeito. Nos outros casos a pagina da sinal sozinha ("vis"); se nao der, a conversa caiu e e' refeita.
      */
     private fun voltou() {
         if (!carregada) return
         ouviu = false
         fila.removeCallbacks(confere)
-        fila.postDelayed(confere, if (SystemClock.elapsedRealtime() - sumiuEm < 500) 250 else 1500)
+        fila.removeCallbacks(refaz)
+        if (SystemClock.elapsedRealtime() - sumiuEm < 500) fila.postDelayed(refaz, 250) else fila.postDelayed(confere, 1500)
     }
 
     private val fila = Handler(Looper.getMainLooper())
+    private val refaz = Runnable { if (naTela) pedeCanal() }
     private val confere = Runnable { if (naTela && !ouviu) pedeCanal() }
     private var sumiuEm = 0L
     private var ouviu = false
@@ -180,6 +182,7 @@ internal object Ponte {
         ouviu = true
         when (j.optString("t")) {
             "oi" -> { naTela = j.optBoolean("on", naTela); envia(apresentacao()) }
+            "surdo" -> pedeCanal()                  // a pagina fala mas nao recebe as respostas
             "vis" -> { naTela = j.optBoolean("on", naTela); if (naTela) seMudou() }      // voltou dos ajustes do Android
             "desc" -> Descanso.doSite(app, j)?.let { envia(it) }
             "desc-x" -> Descanso.cancela(app)
