@@ -161,6 +161,10 @@ class SemanaWidget : AppWidgetProvider() {
                 v.setTextColor(LETRAS[i], if (i == s.hoje) (if (s.claro) 0xFF101114.toInt() else 0xFFFFFFFF.toInt()) else (if (s.claro) 0xFF6B7280.toInt() else 0xFF8B95A3.toInt()))
             }
             v.setViewVisibility(R.id.pe, if (alto) View.VISIBLE else View.GONE)
+            if (!alto) {                                                     // uma linha so: menos respiro pros circulos caberem
+                val d = ctx.resources.displayMetrics.density
+                v.setViewPadding(android.R.id.background, (16 * d).toInt(), (5 * d).toInt(), (16 * d).toInt(), (5 * d).toInt())
+            }
             v.setTextViewText(R.id.prox_rot, ctx.getString(if (s.emTreino) R.string.w_em_treino else R.string.w_proximo))
             v.setTextViewText(R.id.prox_tit, s.proxTit.ifEmpty { ctx.getString(if (s.vazio) R.string.w_abra else R.string.w_livre) })
             v.setTextViewText(R.id.comecar, ctx.getString(if (s.emTreino) R.string.w_continuar else if (s.vazio) R.string.w_abrir else R.string.w_comecar))
