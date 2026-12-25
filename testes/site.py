@@ -11,6 +11,9 @@ toca('^(Got it|Ok|Entendi)$',4)
 print('  treinos de exemplo:',p.js(open('testes/semente.js').read()))
 p.js('setTimeout(()=>location.reload(),50)'); time.sleep(7); p=Pagina(); p.liga(30)
 confere('a ponte ligou com o site de verdade',espera(lambda:p.js('NATIVO.on() && !!NATIVO.info.app'),25,1),p.js('JSON.stringify(NATIVO.info)')); foto('01-inicio')
+if not p.js('NATIVO.on()'):
+    print('--- ponte nao ligou:',p.js("JSON.stringify({vis:document.visibilityState,url:location.href,sw:!!navigator.serviceWorker.controller,estado:document.readyState})")); print('\n'.join(log('ForgeXPonte')))
+    print('\n'.join(l for l in adb('logcat','-d','-v','time').splitlines() if re.search(r'PostMessage|digital_asset|OriginVerif|am_kill|am_proc_died|ActivityManager.*forgex',l))[-3500:]); sys.exit(fecha())
 def nat(): return p.ws and p.js('JSON.stringify({info:NATIVO.info,nat:DESC.nat,fim:DESC.fim,total:DESC.total,tela:UI.telaAtual,ativo:S.ativo&&S.ativo.titulo})')
 # ---- permissao (Android 13+): o convite aparece ao comecar o treino
 sem=p.js('NATIVO.info.notif===false'); confere('app novo comeca sem permissao de avisos',sem)

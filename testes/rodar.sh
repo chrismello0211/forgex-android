@@ -9,7 +9,7 @@ FERR=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
 DIG=$("$FERR/apksigner" verify --print-certs "$APK" | grep -i 'SHA-256' | head -1 | sed 's/.*: *//' | tr a-f A-F | sed 's/../&:/g; s/:$//')
 echo "apk $APK, digital $DIG"
 SITE="${SITE:-testes/mini}"; TESTE="${TESTE:-ponte}"
-[ "$TESTE" = site ] && { git clone -q --depth 1 -b site "https://github.com/$GITHUB_REPOSITORY.git" /tmp/site && SITE=/tmp/site; }
+[ "$TESTE" = site ] && { rm -rf /tmp/site; git clone -q --depth 1 -b site "https://github.com/$GITHUB_REPOSITORY.git" /tmp/site && SITE=/tmp/site; }
 python3 testes/servidor.py "$SITE" 0 "$DIG"          # so gera os certificados
 python3 testes/servidor.py "$SITE" 8443 "$DIG" > "$SAIDA/servidor.txt" 2>&1 &
 SRV=$!
