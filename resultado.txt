@@ -1,0 +1,2 @@
+ok    abriu o site no Chrome
+FALHA a ponte ligou com o site de verdade
