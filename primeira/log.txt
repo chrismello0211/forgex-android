@@ -1,0 +1,6 @@
+12-25 05:36:43.852 D/ForgeXPonte( 3558): evento 6, na tela=false, pronta=true
+12-25 05:36:43.872 D/ForgeXPonte( 3558): evento 5, na tela=true, pronta=true
+12-25 05:37:03.692 D/ForgeXPonte( 3558): evento 1, na tela=true, pronta=true
+12-25 05:37:03.719 D/ForgeXPonte( 3558): evento 4, na tela=true, pronta=true
+12-25 05:37:08.670 D/ForgeXPonte( 3558): evento 6, na tela=false, pronta=true
+12-25 05:37:14.574 D/ForgeXPonte( 3558): evento 5, na tela=true, pronta=true
