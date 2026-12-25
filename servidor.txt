@@ -1,0 +1,2 @@
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
