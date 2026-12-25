@@ -27,15 +27,15 @@ marca(0); n=espera(lambda:notifs().get('4101'),8); confere('marcar a serie pos a
 confere('o app confirmou pro site',espera(lambda:p.js('DESC.nat'),5)); time.sleep(1.5); foto('05-serie-marcada')
 sh('locksettings','set-pin','1234'); apaga(); time.sleep(2); acende(); time.sleep(2.5); foto('06-bloqueada')
 def toque(q): acende(); time.sleep(.8); sh('input','tap',str(q[0]),str(q[1])); time.sleep(1.6)
-t0=p.js('DESC.total'); toque(botoes()[0]); foto('07-mais15'); confere('+15 na tela bloqueada mudou o site',espera(lambda:p.js('DESC.total')==t0+15,6),(t0,p.js('DESC.total')))
-toque(botoes()[1]); confere('pular na tela bloqueada fechou a barra do site',espera(lambda:p.js('DESC.fim')==0,6)); confere('...e a contagem saiu','4101' not in notifs())
+t0=p.js('DESC.total'); ok=toca_ate(0,lambda:p.js('DESC.total')==t0+15); foto('07-mais15'); confere('+15 na tela bloqueada mudou o site',ok,(t0,p.js('DESC.total')))
+confere('pular na tela bloqueada fechou a barra do site',toca_ate(1,lambda:p.js('DESC.fim')==0)); confere('...e a contagem saiu','4101' not in notifs())
 # ---- fim com a tela apagada: som e vibracao
 p.js("DESC.inicia(16,'Supino',CORE.proximoPasso(S.ativo.ex,0))"); time.sleep(1.5); apaga(); f=espera(lambda:notifs().get('4102'),30,.7)
 confere('fim avisou com a tela apagada',f,f and {k:f[k] for k in f if k!='bruto'}); print('  ',log('ForgeXDescanso')[-1:])
 c=sh('dumpsys','notification','--noredact'); m=re.search(r"mId='descanso_fim_som_vibra'[^\n]*",c); confere('canal do fim com o som do ForgeX e vibracao',m and 'fim_descanso' not in '' and 'mVibrationEnabled=true' in m[0] and 'android.resource://'+PKG in m[0],m and m[0][:400])
 v=[l.strip()[:220] for l in sh('dumpsys','vibrator_manager').splitlines() if 'otification' in l]; print('  vibracao:',v[-2:])      # o formato muda por versao: so informa
 acende(); time.sleep(2.5); foto('08-fim')
-sh('input','keyevent','82'); time.sleep(1); sh('input','text','1234'); sh('input','keyevent','66'); time.sleep(3); sh('locksettings','clear','--old','1234'); foto('09-voltou')
+desbloqueia(); sh('locksettings','clear','--old','1234'); foto('09-voltou')
 confere('de volta: barra fechada e sem aviso sobrando',espera(lambda:p.js('DESC.fim')==0 and '4102' not in notifs(),8),nat())
 # ---- abriu os Termos (outra aba, por cima) no meio do descanso e voltou
 p.js("DESC.inicia(80,'Supino',CORE.proximoPasso(S.ativo.ex,0))"); time.sleep(1.2); p.js("window.open('termos.html','_blank')"); time.sleep(5); foto('09b-termos')

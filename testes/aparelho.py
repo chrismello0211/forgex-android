@@ -73,6 +73,21 @@ def botoes():
     if IMAGEM.startswith('37'): return ((540,b-88),(848,b-88))
     if IMAGEM=='36.1': return ((439,b-76),(601,b-76))
     return ((641,(t+b)//2),(813,(t+b)//2))
+def bloqueada(): return 'mDreamingLockscreen=true' in sh('dumpsys','window') or 'isKeyguardShowing=true' in sh('dumpsys','window')
+def desbloqueia(senha='1234'):
+    """Espera o teclado da senha aparecer antes de digitar, e confere se abriu."""
+    for _ in range(4):
+        acende(); time.sleep(.8); sh('input','keyevent','82'); time.sleep(2.5); sh('input','text',senha); time.sleep(.6); sh('input','keyevent','66'); time.sleep(3)
+        if not bloqueada(): return True
+        print('  (ainda bloqueada)',flush=True); apaga(); time.sleep(2)
+    return False
+def toca_ate(qual,feito,vezes=3):
+    """Botao da contagem na tela bloqueada. O primeiro toque as vezes cai com a tela ainda se arrumando."""
+    for i in range(vezes):
+        q=botoes()[qual]; acende(); time.sleep(.8); sh('input','tap',str(q[0]),str(q[1])); time.sleep(1.6)
+        if espera(feito,6): return True
+        print('  (toque %d nao pegou)'%(i+1),flush=True)
+    return False
 class Pagina:
     def __init__(s,parte='treino-gym'):
         import websocket
