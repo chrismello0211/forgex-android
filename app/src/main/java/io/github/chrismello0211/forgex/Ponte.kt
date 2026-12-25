@@ -175,6 +175,7 @@ internal object Ponte {
         .put("notif", NotificationManagerCompat.from(app).areNotificationsEnabled())
         .put("widget", SemanaWidget.quantos(app))
         .put("fixa", SemanaWidget.podeFixar(app))
+        .put("saude", Saude.estado(app))
         .put("desc", Descanso.estado(app) ?: JSONObject.NULL) }
 
     private fun recebe(txt: String) {
@@ -188,6 +189,7 @@ internal object Ponte {
             "desc-x" -> Descanso.cancela(app)
             "desc?" -> envia(JSONObject().put("t", "desc").put("e", Descanso.estado(app) ?: JSONObject.NULL))
             "widget" -> SemanaWidget.guarda(app, j)
+            "saude?", "saude-g", "saude-m", "saude-t", "saude-sai" -> Saude.doSite(app, j)
         }
     }
 }

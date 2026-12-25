@@ -21,7 +21,8 @@ for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')
 H=$(openssl x509 -inform PEM -subject_hash_old -in /tmp/ca.pem | head -1)
 adb shell mkdir -p /data/misc/user/0/cacerts-added; adb push /tmp/ca.pem /data/misc/user/0/cacerts-added/$H.0
 adb shell "chown -R system:system /data/misc/user/0/cacerts-added; chmod 755 /data/misc/user/0/cacerts-added; chmod 644 /data/misc/user/0/cacerts-added/$H.0; restorecon -R /data/misc/user/0/cacerts-added"
-if [ "$TESTE" = site ]; then adb install -r "$APK"; else adb install -r -g "$APK"; fi
+if [ "$TESTE" = site ] || [ "$TESTE" = saude ]; then adb install -r "$APK"; else adb install -r -g "$APK"; fi
+[ "$TESTE" = saude ] && adb install -r -g testador-apk/*.apk
 # o Chrome do emulador fala so com a copia local: o endereco de verdade cai aqui, e o resto da internet nao existe
 echo "chrome --disable-fre --no-default-browser-check --no-first-run --remote-allow-origins=* --host-resolver-rules=\"MAP chrismello0211.github.io 10.0.2.2:8443,MAP * ~NOTFOUND,EXCLUDE 10.0.2.2\"" > /tmp/linha
 adb push /tmp/linha /data/local/tmp/chrome-command-line; adb shell chmod 644 /data/local/tmp/chrome-command-line

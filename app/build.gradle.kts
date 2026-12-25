@@ -10,8 +10,8 @@ android {
         applicationId = "io.github.chrismello0211.forgex"
         minSdk = 24
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
     }
 
     buildTypes {
@@ -52,4 +52,6 @@ dependencies {
     implementation("com.google.androidbrowserhelper:androidbrowserhelper:2.8.0")
     implementation("androidx.browser:browser:1.10.0")
     implementation("androidx.core:core-ktx:1.20.0")
+    implementation("androidx.health.connect:connect-client:1.1.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
 }

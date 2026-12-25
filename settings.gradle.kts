@@ -7,3 +7,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "ForgeX"
 include(":app")
+include(":testador")       // so pros testes do emulador: faz o papel da balanca e do relogio
