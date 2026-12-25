@@ -55,11 +55,16 @@ class Pagina:
         import websocket
         adb('forward','tcp:9222','localabstract:chrome_devtools_remote'); s.parte=parte; s.ws=None; s.n=0; s.websocket=websocket
     def liga(s,t=60):
+        """Conecta na aba do site que ja terminou de montar (logo depois de recarregar pode haver uma aba velha na lista)."""
         def f():
-            l=json.load(urllib.request.urlopen('http://localhost:9222/json',timeout=5))
-            p=[x for x in l if x.get('type')=='page' and s.parte in x.get('url','')]
-            if not p: return None
-            s.ws=s.websocket.create_connection(p[0]['webSocketDebuggerUrl'],timeout=30,suppress_origin=True); s.url=p[0]['url']; return True
+            for x in json.load(urllib.request.urlopen('http://localhost:9222/json',timeout=5)):
+                if x.get('type')!='page' or s.parte not in x.get('url',''): continue
+                try:
+                    s.ws=s.websocket.create_connection(x['webSocketDebuggerUrl'],timeout=30,suppress_origin=True); s.url=x['url']
+                    if s.js("document.readyState==='complete' && (typeof NATIVO!=='undefined' || typeof PORTAS!=='undefined')"): return True
+                except Exception: pass
+                s.ws=None
+            return None
         r=espera(f,t,1,'pagina no Chrome')
         if not r:
             try: print(urllib.request.urlopen('http://localhost:9222/json',timeout=5).read().decode()[:1500])
