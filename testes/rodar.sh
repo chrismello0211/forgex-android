@@ -12,7 +12,7 @@ FERR=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
 DIG=$("$FERR/apksigner" verify --print-certs "$APK" | grep -i 'SHA-256' | head -1 | sed 's/.*: *//' | tr a-f A-F | sed 's/../&:/g; s/:$//')
 echo "apk $APK, digital $DIG"
 SITE="${SITE:-testes/mini}"; TESTE="${TESTE:-ponte}"
-{ [ "$TESTE" = site ] || [ "$TESTE" = primeira ] || [ "$TESTE" = saude_site ]; } && { rm -rf /tmp/site; git clone -q --depth 1 -b site "https://github.com/$GITHUB_REPOSITORY.git" /tmp/site && SITE=/tmp/site; }
+{ [ "$TESTE" = site ] || [ "${TESTE#primeira}" != "$TESTE" ] || [ "$TESTE" = saude_site ]; } && { rm -rf /tmp/site; git clone -q --depth 1 -b site "https://github.com/$GITHUB_REPOSITORY.git" /tmp/site && SITE=/tmp/site; }
 python3 testes/servidor.py "$SITE" 0 "$DIG"          # so gera os certificados
 python3 testes/servidor.py "$SITE" 8443 "$DIG" > "$SAIDA/servidor.txt" 2>&1 &
 SRV=$!
@@ -24,7 +24,7 @@ for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')
 H=$(openssl x509 -inform PEM -subject_hash_old -in /tmp/ca.pem | head -1)
 adb shell mkdir -p /data/misc/user/0/cacerts-added; adb push /tmp/ca.pem /data/misc/user/0/cacerts-added/$H.0
 adb shell "chown -R system:system /data/misc/user/0/cacerts-added; chmod 755 /data/misc/user/0/cacerts-added; chmod 644 /data/misc/user/0/cacerts-added/$H.0; restorecon -R /data/misc/user/0/cacerts-added"
-if [ "$TESTE" = site ] || [ "$TESTE" = avisos ] || [ "$TESTE" = primeira ] || [ "${TESTE#saude}" != "$TESTE" ]; then adb install -r "$APK"; else adb install -r -g "$APK"; fi
+if [ "$TESTE" = site ] || [ "$TESTE" = avisos ] || [ "${TESTE#primeira}" != "$TESTE" ] || [ "${TESTE#saude}" != "$TESTE" ]; then adb install -r "$APK"; else adb install -r -g "$APK"; fi
 [ "${TESTE#saude}" != "$TESTE" ] && adb install -r -g testador-apk/*.apk
 # o Chrome do emulador fala so com a copia local: o endereco de verdade cai aqui, e o resto da internet nao existe
 echo "chrome --disable-fre --no-default-browser-check --no-first-run --remote-allow-origins=* --host-resolver-rules=\"MAP chrismello0211.github.io 10.0.2.2:8443,MAP * ~NOTFOUND,EXCLUDE 10.0.2.2\"" > /tmp/linha
