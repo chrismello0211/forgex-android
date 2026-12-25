@@ -1,0 +1,130 @@
+12-25 15:51:19.248 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:22.001 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:26.440 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:26.751 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:27.161 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:27.886 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:28.802 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:29.958 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:30.016 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:30.096 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:30.186 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:31.467 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:33.800 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:34.221 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:34.414 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:34.829 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:35.120 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:35.624 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:38.860 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:39.096 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:39.411 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:39.909 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:40.163 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:40.455 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:40.739 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:40.819 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:41.546 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:46.062 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:47.539 D/ForgeXPonte( 3908): relacao 1 com https://chrismello0211.github.io: true
+12-25 15:51:47.900 D/ForgeXPonte( 3908): evento 5, na tela=true, pronta=false
+12-25 15:51:47.954 D/ForgeXPonte( 3908): evento 1, na tela=true, pronta=false
+12-25 15:51:49.899 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:50.680 D/ForgeXPonte( 3908): pediu canal: true
+12-25 15:51:50.680 D/ForgeXPonte( 3908): evento 2, na tela=true, pronta=false
+12-25 15:51:51.638 D/ForgeXPonte( 3908): canal aberto
+12-25 15:51:51.860 D/ForgeXPonte( 3908): relacao 1 com https://chrismello0211.github.io: true
+12-25 15:51:55.744 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:51:56.925 D/ForgeXPonte( 3908): evento 1, na tela=true, pronta=true
+12-25 15:51:57.221 D/ForgeXPonte( 3908): evento 4, na tela=true, pronta=true
+12-25 15:51:57.281 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:52:02.648 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:52:02.956 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:52:04.918 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:52:07.278 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:52:07.840 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:52:24.419 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:54:14.432 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:54:28.318 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:54:28.347 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:54:55.104 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:54:55.149 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:54:55.177 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:54:55.232 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:54:55.574 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:55:02.165 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:55:02.732 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:55:03.152 D/ForgeXPonte( 5688): relacao 1 com https://chrismello0211.github.io: true
+12-25 15:55:03.238 D/ForgeXPonte( 5688): evento 5, na tela=true, pronta=false
+12-25 15:55:03.329 D/ForgeXPonte( 5688): evento 1, na tela=true, pronta=false
+12-25 15:55:03.819 D/ForgeXPonte( 5688): pediu canal: true
+12-25 15:55:03.819 D/ForgeXPonte( 5688): evento 2, na tela=true, pronta=false
+12-25 15:55:04.658 D/ForgeXPonte( 5688): relacao 1 com https://chrismello0211.github.io: true
+12-25 15:55:04.669 D/ForgeXPonte( 5688): canal aberto
+12-25 15:57:54.508 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:57:54.570 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:57:54.599 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:57:54.670 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:57:54.696 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:58:00.956 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:58:01.106 D/ForgeXPonte( 6164): relacao 1 com https://chrismello0211.github.io: true
+12-25 15:58:01.106 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:58:01.217 D/ForgeXPonte( 6164): evento 5, na tela=true, pronta=false
+12-25 15:58:01.254 D/ForgeXPonte( 6164): evento 1, na tela=true, pronta=false
+12-25 15:58:02.162 D/ForgeXPonte( 6164): pediu canal: true
+12-25 15:58:02.162 D/ForgeXPonte( 6164): evento 2, na tela=true, pronta=false
+12-25 15:58:03.398 D/ForgeXPonte( 6164): relacao 1 com https://chrismello0211.github.io: true
+12-25 15:58:03.467 D/ForgeXPonte( 6164): canal aberto
+12-25 15:58:29.233 D/ForgeXPonte( 6380): evento 5, na tela=true, pronta=false
+12-25 15:58:30.214 D/ForgeXPonte( 6380): evento 1, na tela=true, pronta=false
+12-25 15:58:30.950 D/ForgeXPonte( 6380): relacao 1 com https://chrismello0211.github.io: true
+12-25 15:58:31.154 D/ForgeXPonte( 6380): pediu canal: true
+12-25 15:58:31.155 D/ForgeXPonte( 6380): evento 2, na tela=true, pronta=false
+12-25 15:58:32.747 D/ForgeXPonte( 6380): canal aberto
+12-25 15:58:32.786 D/ForgeXPonte( 6380): relacao 1 com https://chrismello0211.github.io: true
+12-25 15:58:53.551 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:58:53.860 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:58:54.250 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:58:54.271 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:58:54.398 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:58:57.535 D/ForgeXPonte( 6633): relacao 1 com https://chrismello0211.github.io: true
+12-25 15:58:58.075 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:58:59.317 D/ForgeXPonte( 6633): evento 5, na tela=true, pronta=false
+12-25 15:58:59.400 D/ForgeXPonte( 6633): evento 1, na tela=true, pronta=false
+12-25 15:58:59.646 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:59:00.162 D/ForgeXPonte( 6633): pediu canal: true
+12-25 15:59:00.162 D/ForgeXPonte( 6633): evento 2, na tela=true, pronta=false
+12-25 15:59:01.825 D/ForgeXPonte( 6633): canal aberto
+12-25 15:59:01.837 D/ForgeXPonte( 6633): relacao 1 com https://chrismello0211.github.io: true
+12-25 15:59:08.476 D/ForgeXPonte( 6633): evento 1, na tela=true, pronta=true
+12-25 15:59:08.519 D/ForgeXPonte( 6633): evento 4, na tela=true, pronta=true
+12-25 15:59:25.601 D/ForgeXPonte( 6779): evento 5, na tela=true, pronta=false
+12-25 15:59:25.853 D/ForgeXPonte( 6779): relacao 1 com https://chrismello0211.github.io: true
+12-25 15:59:25.941 D/ForgeXPonte( 6779): evento 1, na tela=true, pronta=false
+12-25 15:59:26.393 D/ForgeXPonte( 6779): pediu canal: true
+12-25 15:59:26.393 D/ForgeXPonte( 6779): evento 2, na tela=true, pronta=false
+12-25 15:59:27.702 D/ForgeXPonte( 6779): canal aberto
+12-25 15:59:27.724 D/ForgeXPonte( 6779): relacao 1 com https://chrismello0211.github.io: true
+12-25 15:59:47.348 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:59:47.374 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:59:48.044 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:59:48.116 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:59:48.260 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:59:52.671 D/ForgeXPonte( 7042): relacao 1 com https://chrismello0211.github.io: true
+12-25 15:59:52.802 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:59:53.419 D/AlphabeticIndexCompat( 1407): computeSectionName: cs: ForgeX sectionName: F
+12-25 15:59:53.842 D/ForgeXPonte( 7042): evento 5, na tela=true, pronta=false
+12-25 15:59:53.859 D/ForgeXPonte( 7042): evento 1, na tela=true, pronta=false
+12-25 15:59:54.651 D/ForgeXPonte( 7042): pediu canal: true
+12-25 15:59:54.651 D/ForgeXPonte( 7042): evento 2, na tela=true, pronta=false
+12-25 15:59:56.521 D/ForgeXPonte( 7042): relacao 1 com https://chrismello0211.github.io: true
+12-25 15:59:56.529 D/ForgeXPonte( 7042): canal aberto
+12-25 16:00:03.284 D/ForgeXPonte( 7042): evento 1, na tela=true, pronta=true
+12-25 16:00:03.765 D/ForgeXPonte( 7042): evento 4, na tela=true, pronta=true
+12-25 16:00:29.317 D/ForgeXPonte( 7212): evento 5, na tela=true, pronta=false
+12-25 16:00:29.441 D/ForgeXPonte( 7212): evento 1, na tela=true, pronta=false
+12-25 16:00:29.700 D/ForgeXPonte( 7212): relacao 1 com https://chrismello0211.github.io: true
+12-25 16:00:29.856 D/ForgeXPonte( 7212): pediu canal: true
+12-25 16:00:29.856 D/ForgeXPonte( 7212): evento 2, na tela=true, pronta=false
+12-25 16:00:31.053 D/ForgeXPonte( 7212): canal aberto
+12-25 16:00:31.078 D/ForgeXPonte( 7212): relacao 1 com https://chrismello0211.github.io: true
