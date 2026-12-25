@@ -33,7 +33,7 @@ p=do_zero(); entra(p,'sim'); confere('achou o botao Ativar',toca('^Ativar$',10))
 confere('permitiu: notificacoes, resumo e descanso ligados; lembrete nao',e['perm']=='granted' and e['push'].get('on') and e['desc'] and e['resumo'] and not e['lembrete'],e)
 confere('uma pergunta so' if API>=37 else '(Chrome antigo: %d perguntas)'%len(q),len(q)==1 if API>=37 else len(q)<=3,q)
 p.js("DESC.inicia(40,'Supino',null)"); confere('o descanso ja vai pra tela bloqueada, sem outra pergunta',espera(lambda:notifs().get('4101'),8)); p.js('DESC.para()')
-sh('input','keyevent','3'); time.sleep(4)      # saiu do app antes (matar o Chrome na hora perde o que ele ainda nao gravou)
+sh('input','keyevent','3'); time.sleep(15)     # saiu do app antes: o Chrome grava o que o site guardou uns 4 s depois, e matar ele antes disso perde
 sh('am','force-stop',PKG); sh('am','force-stop','com.android.chrome'); time.sleep(2); p=abre(); time.sleep(6); e=json.loads(p.js(EST)); foto('sim-10-de-novo')
 confere('abriu de novo: nao pergunta mais, e tudo continua ligado',p.js(FOLHA)=='' and e['perm']=='granted' and e['tela']=='inicio' and e['push'].get('on') and e['resumo'] and e['desc'],(p.js(FOLHA),e))
 # ---- recusa
