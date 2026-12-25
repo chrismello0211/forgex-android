@@ -1,0 +1,12 @@
+ok    v0: instalou e abriu na tela de boas-vindas, sem perguntar nada
+ok    v0: entrou e a folha aparece sozinha
+ok    v0: com o descanso na tela bloqueada, e o lembrete de fora
+ok    fica: abriu de novo com tudo ligado
+ok    v1: instalou e abriu na tela de boas-vindas, sem perguntar nada
+ok    v1: entrou e a folha aparece sozinha
+ok    v1: com o descanso na tela bloqueada, e o lembrete de fora
+ok    casa: abriu de novo com tudo ligado
+ok    v2: instalou e abriu na tela de boas-vindas, sem perguntar nada
+ok    v2: entrou e a folha aparece sozinha
+ok    v2: com o descanso na tela bloqueada, e o lembrete de fora
+ok    recentes: abriu de novo com tudo ligado

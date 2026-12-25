@@ -1,0 +1,155 @@
+12-25 17:47:44.919 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:47:46.026 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:47:46.031 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:47:55.544 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:47:57.098 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:47:58.072 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:48:02.401 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:48:06.399 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:48:10.621 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:48:17.771 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:48:19.746 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:48:24.883 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:48:24.886 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:48:24.886 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:48:25.215 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:48:25.215 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:48:27.436 D/ForgeXPonte( 4966): relacao 1 com https://chrismello0211.github.io: false
+12-25 17:48:27.718 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:48:27.896 D/ForgeXPonte( 4966): evento 5, na tela=true, pronta=false
+12-25 17:48:27.919 D/ForgeXPonte( 4966): evento 1, na tela=true, pronta=false
+12-25 17:48:34.708 D/ForgeXPonte( 4966): evento 3, na tela=true, pronta=false
+12-25 17:48:35.776 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:48:36.756 D/ForgeXPonte( 4966): pediu canal: true
+12-25 17:48:36.756 D/ForgeXPonte( 4966): evento 2, na tela=true, pronta=false
+12-25 17:48:37.125 D/ForgeXPonte( 4966): relacao 1 com https://chrismello0211.github.io: false
+12-25 17:48:37.487 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:48:37.487 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:48:40.033 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:48:42.374 D/ForgeXPonte( 4966): evento 1, na tela=true, pronta=false
+12-25 17:48:45.439 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:48:45.557 D/ForgeXPonte( 4966): pediu canal: true
+12-25 17:48:45.557 D/ForgeXPonte( 4966): evento 2, na tela=true, pronta=false
+12-25 17:48:45.762 D/ForgeXPonte( 4966): relacao 1 com https://chrismello0211.github.io: true
+12-25 17:48:45.966 D/ForgeXPonte( 4966): canal aberto
+12-25 17:48:48.861 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:48:50.296 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:48:51.103 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:48:51.158 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:48:51.158 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:48:51.234 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:48:51.237 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:48:52.320 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:48:55.020 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:48:58.556 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:48:59.764 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:48:59.860 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:48:59.862 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:48:59.862 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:48:59.929 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:48:59.975 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:48:59.975 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:49:00.246 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:49:00.248 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:49:00.250 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:49:01.039 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:49:01.118 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:49:01.122 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:49:01.122 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:49:01.228 D/ForgeXPonte( 4966): evento 1, na tela=true, pronta=true
+12-25 17:49:01.229 D/ForgeXPonte( 4966): evento 4, na tela=true, pronta=true
+12-25 17:49:08.102 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:49:13.916 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:49:17.487 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:49:19.125 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:49:19.214 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:49:19.214 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:49:19.301 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:49:19.302 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:49:21.426 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:49:22.187 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:49:26.910 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:49:28.172 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:49:28.219 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:49:28.219 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:49:29.216 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:49:29.872 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:49:30.220 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:49:30.235 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:49:30.235 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:49:30.460 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:49:30.484 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:49:30.484 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:49:31.522 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:49:32.214 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:49:34.002 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:49:34.207 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:49:34.207 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:49:52.548 D/ForgeXPonte( 6738): relacao 1 com https://chrismello0211.github.io: true
+12-25 17:49:52.666 D/ForgeXPonte( 6738): evento 5, na tela=true, pronta=false
+12-25 17:49:52.702 D/ForgeXPonte( 6738): evento 1, na tela=true, pronta=false
+12-25 17:49:56.492 D/ForgeXPonte( 6738): pediu canal: true
+12-25 17:49:56.493 D/ForgeXPonte( 6738): evento 2, na tela=true, pronta=false
+12-25 17:49:57.422 D/ForgeXPonte( 6738): relacao 1 com https://chrismello0211.github.io: true
+12-25 17:49:57.578 D/ForgeXPonte( 6738): canal aberto
+12-25 17:50:14.463 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:50:14.463 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:50:14.464 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:50:14.504 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:50:14.575 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:50:14.804 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:50:15.924 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:50:16.049 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:50:16.049 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:50:23.082 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:50:23.149 D/ForgeXPonte( 7088): relacao 1 com https://chrismello0211.github.io: true
+12-25 17:50:23.264 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:50:23.542 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:50:23.542 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:50:23.547 D/ForgeXPonte( 7088): evento 5, na tela=true, pronta=false
+12-25 17:50:23.547 D/ForgeXPonte( 7088): evento 1, na tela=true, pronta=false
+12-25 17:50:25.052 D/ForgeXPonte( 7088): pediu canal: true
+12-25 17:50:25.056 D/ForgeXPonte( 7088): evento 2, na tela=true, pronta=false
+12-25 17:50:25.603 D/ForgeXPonte( 7088): relacao 1 com https://chrismello0211.github.io: true
+12-25 17:50:25.603 D/ForgeXPonte( 7088): canal aberto
+12-25 17:50:43.018 D/ForgeXPonte( 7088): evento 1, na tela=true, pronta=true
+12-25 17:50:43.131 D/ForgeXPonte( 7088): evento 4, na tela=true, pronta=true
+12-25 17:50:47.084 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:50:47.324 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:51:06.363 D/ForgeXPonte( 7088): evento 6, na tela=false, pronta=true
+12-25 17:51:15.068 D/ForgeXPonte( 7607): evento 5, na tela=true, pronta=false
+12-25 17:51:15.133 D/ForgeXPonte( 7607): evento 1, na tela=true, pronta=false
+12-25 17:51:15.989 D/ForgeXPonte( 7607): relacao 1 com https://chrismello0211.github.io: true
+12-25 17:51:17.731 D/ForgeXPonte( 7607): pediu canal: true
+12-25 17:51:17.731 D/ForgeXPonte( 7607): evento 2, na tela=true, pronta=false
+12-25 17:51:18.453 D/ForgeXPonte( 7607): canal aberto
+12-25 17:51:18.498 D/ForgeXPonte( 7607): relacao 1 com https://chrismello0211.github.io: true
+12-25 17:51:36.495 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:51:36.764 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:51:37.082 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:51:37.083 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:51:37.083 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:51:37.110 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:51:37.142 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:51:37.144 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:51:37.144 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:51:43.257 D/ForgeXPonte( 7897): relacao 1 com https://chrismello0211.github.io: true
+12-25 17:51:43.542 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:51:43.660 D/ForgeXPonte( 7897): evento 5, na tela=true, pronta=false
+12-25 17:51:43.671 D/ForgeXPonte( 7897): evento 1, na tela=true, pronta=false
+12-25 17:51:43.871 D/AlphabeticIndexCompat( 2435): computeSectionName: cs: ForgeX sectionName: F
+12-25 17:51:43.873 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:51:43.875 D/AlphabeticalAppsList( 2435): addAppsWithSections: adding sectionName: F with appInfoTitle: ForgeX
+12-25 17:51:44.789 D/ForgeXPonte( 7897): pediu canal: true
+12-25 17:51:44.789 D/ForgeXPonte( 7897): evento 2, na tela=true, pronta=false
+12-25 17:51:45.049 D/ForgeXPonte( 7897): relacao 1 com https://chrismello0211.github.io: true
+12-25 17:51:45.287 D/ForgeXPonte( 7897): canal aberto
+12-25 17:52:05.566 D/ForgeXPonte( 7897): evento 1, na tela=true, pronta=true
+12-25 17:52:05.655 D/ForgeXPonte( 7897): evento 4, na tela=true, pronta=true
+12-25 17:52:52.216 D/ForgeXPonte( 8427): evento 5, na tela=true, pronta=false
+12-25 17:52:52.275 D/ForgeXPonte( 8427): evento 1, na tela=true, pronta=false
+12-25 17:52:52.492 D/ForgeXPonte( 8427): relacao 1 com https://chrismello0211.github.io: true
+12-25 17:52:54.703 D/ForgeXPonte( 8427): pediu canal: true
+12-25 17:52:54.703 D/ForgeXPonte( 8427): evento 2, na tela=true, pronta=false
+12-25 17:52:55.500 D/ForgeXPonte( 8427): relacao 1 com https://chrismello0211.github.io: true
+12-25 17:52:55.516 D/ForgeXPonte( 8427): canal aberto
