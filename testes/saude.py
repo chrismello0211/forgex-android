@@ -2,19 +2,10 @@
 que outro app gravou. O "testador" faz o papel da balanca e do relogio."""
 import base64, json, sys, time
 from aparelho import *
-OUTRO='io.github.chrismello0211.testador'
+from outro_app import *
 print('Android',API,'| Chrome',(re.search(r'versionName=(\S+)',sh('dumpsys','package','com.android.chrome')) or ['','?'])[1],flush=True)
 sh('pm','grant',PKG,'android.permission.POST_NOTIFICATIONS'); acende(); sh('wm','dismiss-keyguard')
-for x in ('WRITE_WEIGHT','WRITE_BODY_FAT','WRITE_HEART_RATE','WRITE_ACTIVE_CALORIES_BURNED','WRITE_TOTAL_CALORIES_BURNED','READ_EXERCISE','READ_WEIGHT','READ_BODY_FAT'):
-    r=sh('pm','grant',OUTRO,'android.permission.health.'+x)
-    if r.strip(): print('  grant',x,r.strip()[:200])
-AG=int(time.time()*1000)
-def outro(**k):
-    adb('logcat','-c','Testador:*'); j=base64.b64encode(json.dumps(k).encode()).decode()
-    sh('am','start','-W','-n',OUTRO+'/.TelaActivity','--es','j',j)
-    l=espera(lambda:[x for x in log('Testador') if k['faz']+' ' in x],25,.5,'resposta do testador')
-    r=l[-1].split('Testador',1)[1].split(k['faz']+' ',1)[1] if l else ''; time.sleep(1.2)
-    return r
+concede(); AG=int(time.time()*1000)
 print('  balanca:',outro(faz='peso',em=AG-26*3600_000,kg=80.4,pct=18.2)); print('  relogio:',outro(faz='treino',ini=AG-200*60_000,fim=AG-80*60_000,ka=620,kt=804),outro(faz='hora',ini=AG-6*3600_000,fim=AG,ka=2400))
 adb('logcat','-c')
 sh('monkey','-p',PKG,'-c','android.intent.category.LAUNCHER','1'); time.sleep(12); foto('01-abriu')
@@ -35,19 +26,7 @@ r=pergunta({'t':'saude-g','lote':[{'k':'p','id':'x0','v':1,'em':AG-1000,'n':70}]
 # ---- a tela de permissao do proprio Android, aberta pelo site
 n0=p.js(MSG+".filter(m=>m.t==='saude').length")
 p.js("location.href='intent://pedido/saude#Intent;scheme=forgex;package=%s;end'"%PKG); time.sleep(6); foto('02-permissao')
-if toca(r'^(Começar|Get started)$',4): print('  boas-vindas da Conexao Saude'); time.sleep(4); foto('02b-permissao')      # primeira vez, nas versoes mais antigas
-nos=tela(); print('  tela:',[n.get('text') for n in nos if n.get('text')][:40])
-def liga_tudo():
-    # "Permitir tudo" e' uma chave no alto da lista
-    q=acha(r'^(Permitir (tudo|todos)|Allow all)',tela())
-    if q: sh('input','tap',str(q[0]),str(q[1])); time.sleep(1.5); return True
-    return False
-confere('tela do Android com os pedidos do ForgeX',any(re.search('ForgeX',n.get('text','')) for n in nos)); confere('chave de permitir tudo',espera(liga_tudo,15,1)); time.sleep(1); foto('03-tudo')
-def confirma():
-    bs=[n for n in tela() if re.fullmatch(r'(Permitir|Allow)',n.get('text',''),re.I)]
-    if not bs: return False
-    a=list(map(int,re.findall(r'\d+',bs[-1]['bounds']))); sh('input','tap',str((a[0]+a[2])//2),str((a[1]+a[3])//2)); return True
-confere('botao de confirmar',espera(confirma,10,1)); time.sleep(4); foto('04-voltou')
+libera_tudo()
 s=espera(lambda:p.js("(()=>{const l=%s.filter(m=>m.t==='saude');return l.length>%d? l.pop() : null})()"%(MSG,n0)),12); confere('o site soube na hora o que foi liberado',s and all(s['p'].values()),s)
 if not (s and all(s['p'].values())):
     print('  concede pelo adb pra seguir');
