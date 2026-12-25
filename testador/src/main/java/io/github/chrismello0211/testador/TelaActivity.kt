@@ -53,6 +53,7 @@ class TelaActivity : Activity() {
                     ActiveCaloriesBurnedRecord(ini, null, fim, null, Energy.kilocalories(j.getDouble("ka")), Metadata.autoRecorded(rel)),
                     TotalCaloriesBurnedRecord(ini, null, fim, null, Energy.kilocalories(j.getDouble("kt")), Metadata.autoRecorded(rel))))
             }
+            "hora" -> c.insertRecords(listOf<Record>(ActiveCaloriesBurnedRecord(i("ini"), null, i("fim"), null, Energy.kilocalories(j.getDouble("ka")), Metadata.autoRecorded(Device(type = Device.TYPE_WATCH)))))
             "le" -> {
                 val f = TimeRangeFilter.after(i("desde")); val r = JSONObject()
                 r.put("treinos", JSONArray(c.readRecords(ReadRecordsRequest(ExerciseSessionRecord::class, f)).records.map {

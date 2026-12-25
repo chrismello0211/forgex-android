@@ -16,8 +16,6 @@ import androidx.health.connect.client.records.TotalCaloriesBurnedRecord
 import androidx.health.connect.client.records.WeightRecord
 import androidx.health.connect.client.records.metadata.Device
 import androidx.health.connect.client.records.metadata.Metadata
-import androidx.health.connect.client.request.AggregateGroupByDurationRequest
-import androidx.health.connect.client.request.AggregateRequest
 import androidx.health.connect.client.request.ReadRecordsRequest
 import androidx.health.connect.client.time.TimeRangeFilter
 import androidx.health.connect.client.units.Mass
@@ -190,37 +188,75 @@ internal object Saude {
         return r
     }
 
+    internal class Gasto(val ini: Instant, val fim: Instant, val kcal: Double, val app: String)
+
+    /**
+     * Calorias que caem no horario do treino, na proporcao do tempo. Um app so: o mesmo que mediu os batimentos, se tiver,
+     * ou o que gravou mais. Registros do mesmo app um por cima do outro (o treino e a hora cheia) nao somam duas vezes:
+     * cada minuto conta pelo registro mais curto.
+     */
+    internal fun kcal(gs: List<Gasto>, ini: Instant, fim: Instant, preferidos: Set<String>): Pair<Long, String>? {
+        val porApp = gs.groupBy { it.app }.mapValues { (_, l) ->
+            var livres = listOf(ini.toEpochMilli() to fim.toEpochMilli()); var soma = 0.0
+            // registro de dia inteiro nao diz nada do treino
+            l.filter { it.fim.isAfter(it.ini) && Duration.between(it.ini, it.fim).toHours() <= 6 }.sortedBy { it.fim.toEpochMilli() - it.ini.toEpochMilli() }.forEach { g ->
+                val a = g.ini.toEpochMilli(); val b = g.fim.toEpochMilli(); val sobra = mutableListOf<Pair<Long, Long>>()
+                livres.forEach { (x, y) ->
+                    val de = maxOf(a, x); val ate = minOf(b, y)
+                    if (ate <= de) sobra += x to y
+                    else {
+                        soma += g.kcal * (ate - de) / (b - a)
+                        if (de > x) sobra += x to de
+                        if (y > ate) sobra += ate to y
+                    }
+                }
+                livres = sobra
+            }
+            Math.round(soma)
+        }.filter { it.value >= 1 }
+        val app = porApp.keys.firstOrNull { it in preferidos } ?: porApp.maxByOrNull { it.value }?.key ?: return null
+        return porApp.getValue(app) to app
+    }
+
+    /**
+     * Registros que podem tocar o horario do treino, direto da fonte. As somas prontas do Android nao servem: ignoram app fora
+     * da lista de prioridade, inventam gasto de corpo parado quando nao ha registro, e as versoes antigas juntam os batimentos
+     * num ponto so. Comeca 3 h antes pra pegar o relogio que foi ligado mais cedo.
+     */
+    private suspend fun <T : Record> perto(c: HealthConnectClient, tipo: KClass<T>, ini: Instant, fim: Instant): List<T> {
+        val hora = TimeRangeFilter.between(ini.minus(Duration.ofHours(3)), fim); val tudo = mutableListOf<T>(); var pagina: String? = null
+        for (i in 1..20) {
+            val r = c.readRecords(ReadRecordsRequest(recordType = tipo, timeRangeFilter = hora, pageSize = 1000, pageToken = pagina))
+            tudo += r.records; pagina = r.pageToken ?: break
+        }
+        return tudo
+    }
+
     /** Batimentos e calorias no horario de um treino. */
     private suspend fun doTreino(c: HealthConnectClient, j: JSONObject): JSONObject {
         val tem = c.permissionController.getGrantedPermissions()
         val ini = Instant.ofEpochMilli(j.getLong("ini")); val fim = Instant.ofEpochMilli(j.getLong("fim"))
-        val hora = TimeRangeFilter.between(ini, fim); val de = linkedSetOf<String>()
+        val de = linkedSetOf<String>()
         val r = volta("saude-t", j)
         if (le["fc"] in tem) {
-            val a = c.aggregate(AggregateRequest(setOf(HeartRateRecord.BPM_AVG, HeartRateRecord.BPM_MAX, HeartRateRecord.BPM_MIN, HeartRateRecord.MEASUREMENTS_COUNT), hora))
-            val n = a[HeartRateRecord.MEASUREMENTS_COUNT] ?: 0
-            if (n > 0) {
-                a.dataOrigins.forEach { de += it.packageName }
-                // ate 40 pontos pro grafico
-                val passo = maxOf(30L, Duration.between(ini, fim).seconds / 40)
-                val pts = JSONArray()
-                c.aggregateGroupByDuration(AggregateGroupByDurationRequest(setOf(HeartRateRecord.BPM_AVG), hora, Duration.ofSeconds(passo)))
-                    .forEach { g -> g.result[HeartRateRecord.BPM_AVG]?.let { pts.put(JSONArray().put(Duration.between(ini, g.startTime).seconds).put(it)) } }
-                r.put("fc", JSONObject().put("n", n).put("med", a[HeartRateRecord.BPM_AVG] ?: 0).put("max", a[HeartRateRecord.BPM_MAX] ?: 0)
-                    .put("min", a[HeartRateRecord.BPM_MIN] ?: 0).put("pts", pts))
+            val a = ini.toEpochMilli(); val b = fim.toEpochMilli(); val porApp = HashMap<String, MutableList<LongArray>>()
+            perto(c, HeartRateRecord::class, ini, fim).forEach { reg -> reg.samples.forEach { s ->
+                val t = s.time.toEpochMilli()
+                if (t in a..b && s.beatsPerMinute in 25..250) porApp.getOrPut(reg.metadata.dataOrigin.packageName) { mutableListOf() } += longArrayOf(t, s.beatsPerMinute)
+            } }
+            // dois apps com o mesmo relogio: fica o que tem mais leituras
+            porApp.maxByOrNull { it.value.size }?.let { (app, l) ->
+                de += app
+                val media = { x: List<LongArray> -> Math.round(x.sumOf { it[1] }.toDouble() / x.size) }
+                val passo = maxOf(30_000L, (b - a) / 40); val pts = JSONArray()          // ate 40 pontos pro grafico
+                l.groupBy { (it[0] - a) / passo }.toSortedMap().forEach { (q, x) -> pts.put(JSONArray().put(q * passo / 1000).put(media(x))) }
+                r.put("fc", JSONObject().put("n", l.size).put("med", media(l)).put("max", l.maxOf { it[1] }).put("min", l.minOf { it[1] }).put("pts", pts))
             }
         }
-        if (le["ka"] in tem) {
-            val a = c.aggregate(AggregateRequest(setOf(ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL), hora))
-            val k = a[ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL]?.inKilocalories ?: 0.0
-            if (k >= 1 && a.dataOrigins.isNotEmpty()) { a.dataOrigins.forEach { de += it.packageName }; r.put("ka", Math.round(k)) }
-        }
-        if (le["kt"] in tem) {
-            // sem registro de verdade a Saude devolve uma conta de metabolismo parado, que nao veio de app nenhum: nao vale
-            val a = c.aggregate(AggregateRequest(setOf(TotalCaloriesBurnedRecord.ENERGY_TOTAL), hora))
-            val k = a[TotalCaloriesBurnedRecord.ENERGY_TOTAL]?.inKilocalories ?: 0.0
-            if (k >= 1 && a.dataOrigins.isNotEmpty()) { a.dataOrigins.forEach { de += it.packageName }; r.put("kt", Math.round(k)) }
-        }
+        if (le["ka"] in tem) kcal(perto(c, ActiveCaloriesBurnedRecord::class, ini, fim)
+            .map { Gasto(it.startTime, it.endTime, it.energy.inKilocalories, it.metadata.dataOrigin.packageName) }, ini, fim, de)?.let { (k, app) -> r.put("ka", k); de += app }
+        if (le["kt"] in tem) kcal(perto(c, TotalCaloriesBurnedRecord::class, ini, fim)
+            .map { Gasto(it.startTime, it.endTime, it.energy.inKilocalories, it.metadata.dataOrigin.packageName) }, ini, fim, de)?.let { (k, app) -> r.put("kt", k); de += app }
         return r.put("de", JSONArray(de))
     }
 }

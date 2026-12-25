@@ -15,7 +15,7 @@ def outro(**k):
     l=espera(lambda:[x for x in log('Testador') if k['faz']+' ' in x],25,.5,'resposta do testador')
     r=l[-1].split('Testador',1)[1].split(k['faz']+' ',1)[1] if l else ''; time.sleep(1.2)
     return r
-print('  balanca:',outro(faz='peso',em=AG-26*3600_000,kg=80.4,pct=18.2)); print('  relogio:',outro(faz='treino',ini=AG-3*3600_000,fim=AG-2*3600_000,ka=310,kt=402))
+print('  balanca:',outro(faz='peso',em=AG-26*3600_000,kg=80.4,pct=18.2)); print('  relogio:',outro(faz='treino',ini=AG-200*60_000,fim=AG-80*60_000,ka=620,kt=804),outro(faz='hora',ini=AG-6*3600_000,fim=AG,ka=2400))
 adb('logcat','-c')
 sh('monkey','-p',PKG,'-c','android.intent.category.LAUNCHER','1'); time.sleep(12); foto('01-abriu')
 p=Pagina(); confere('abriu o site no Chrome',p.liga(90))
@@ -35,13 +35,14 @@ r=pergunta({'t':'saude-g','lote':[{'k':'p','id':'x0','v':1,'em':AG-1000,'n':70}]
 # ---- a tela de permissao do proprio Android, aberta pelo site
 n0=p.js(MSG+".filter(m=>m.t==='saude').length")
 p.js("location.href='intent://pedido/saude#Intent;scheme=forgex;package=%s;end'"%PKG); time.sleep(6); foto('02-permissao')
+if toca(r'^(Começar|Get started)$',4): print('  boas-vindas da Conexao Saude'); time.sleep(4); foto('02b-permissao')      # primeira vez, nas versoes mais antigas
 nos=tela(); print('  tela:',[n.get('text') for n in nos if n.get('text')][:40])
 def liga_tudo():
     # "Permitir tudo" e' uma chave no alto da lista
     q=acha(r'^(Permitir (tudo|todos)|Allow all)',tela())
     if q: sh('input','tap',str(q[0]),str(q[1])); time.sleep(1.5); return True
     return False
-confere('tela do Android com os pedidos do ForgeX',any(re.search('ForgeX',n.get('text','')) for n in nos)); confere('chave de permitir tudo',espera(liga_tudo,15,1)); foto('03-tudo')
+confere('tela do Android com os pedidos do ForgeX',any(re.search('ForgeX',n.get('text','')) for n in nos)); confere('chave de permitir tudo',espera(liga_tudo,15,1)); time.sleep(1); foto('03-tudo')
 def confirma():
     bs=[n for n in tela() if re.fullmatch(r'(Permitir|Allow)',n.get('text',''),re.I)]
     if not bs: return False
@@ -57,7 +58,7 @@ r=pergunta({'t':'saude-m','desde':AG-7*864e5}); confere('le o peso e a gordura d
 r=pergunta({'t':'saude-t','ini':AG-3*3600_000,'fim':AG-2*3600_000}); fc=(r or {}).get('fc') or {}
 confere('le batimentos do treino',fc.get('n',0)>100 and 100<=fc.get('min',0)<fc.get('med',0)<fc.get('max',0)<=159 and 30<=len(fc.get('pts',[]))<=41,{k:v for k,v in (r or {}).items() if k!='fc'} and dict(fc,pts=fc.get('pts',[])[:3]))
 confere('...e as calorias, com o nome de quem mediu',r and r.get('ka')==310 and r.get('kt')==402 and r.get('de')==[OUTRO],r and {k:r.get(k) for k in ('ka','kt','de')})
-r=pergunta({'t':'saude-t','ini':AG-9*3600_000,'fim':AG-8*3600_000}); confere('horario sem relogio: nao inventa numero',r and 'fc' not in r and 'ka' not in r and 'kt' not in r,r)
+r=pergunta({'t':'saude-t','ini':AG-29*3600_000,'fim':AG-28*3600_000}); confere('horario sem relogio nenhum: nao inventa numero',r and 'fc' not in r and 'ka' not in r and 'kt' not in r,r)
 # ---- gravar, atualizar e apagar
 ini=AG-3*3600_000; fim=AG-2*3600_000
 lote=[{'k':'t','id':'T1','v':1,'tit':'Peito e triceps','ini':ini,'fim':fim,'nota':'6 exercicios'},{'k':'p','id':'M1','v':1,'em':AG-60000,'n':81.3},{'k':'g','id':'M1','v':1,'em':AG-60000,'n':17.5},{'k':'t','id':'TORTO','v':1,'tit':'x','ini':fim,'fim':ini}]
@@ -70,7 +71,7 @@ d=json.loads(outro(faz='le',desde=AG-30*864e5) or '{}'); confere('...sem duplica
 p=Pagina(); p.liga(30); r=pergunta({'t':'saude-m','desde':AG-7*864e5}); confere('o que o ForgeX gravou nao volta pra ele',r and len(r.get('p',[]))==1,r)
 r=pergunta({'t':'saude-g','apaga':[{'k':'t','id':'T1'},{'k':'p','id':'M1'}]}); d=json.loads(outro(faz='le',desde=AG-30*864e5) or '{}'); confere('apagou aqui, apaga la',not d.get('treinos') and not [x for x in d.get('pesos',[]) if x[0]==PKG],d)
 # ---- a explicacao que o Android abre, e os ajustes
-sh('am','start','-a','android.intent.action.VIEW_PERMISSION_USAGE','-c','android.intent.category.HEALTH_PERMISSIONS','-p',PKG); time.sleep(3); foto('05-por-que'); confere('explicacao do uso, com a politica',acha('Pol.tica de privacidade') and acha('batimentos')); toca('^Fechar$',5); time.sleep(1.5)
+print('  ',sh('am','start','-n',PKG+'/.PorQueSaude14','-a','android.intent.action.VIEW_PERMISSION_USAGE','-c','android.intent.category.HEALTH_PERMISSIONS').strip()[-200:]); time.sleep(3); foto('05-por-que'); confere('explicacao do uso, com a politica',acha('Pol.tica de privacidade') and acha('batimentos')); toca('^Fechar$',5); time.sleep(1.5)
 p=Pagina(); p.liga(30); p.js("location.href='intent://pedido/saude-ajustes#Intent;scheme=forgex;package=%s;end'"%PKG); time.sleep(4); foto('06-ajustes'); confere('ajustes da Saude, na pagina do ForgeX',any(re.search('ForgeX',n.get('text','')) for n in tela()),[n.get('text') for n in tela() if n.get('text')][:12]); sh('input','keyevent','4'); time.sleep(2)
 # ---- desligar
 p=Pagina(); p.liga(30); r=pergunta({'t':'saude-sai'}); confere('desligar: devolve as permissoes',r and 'erro' not in r,r)
