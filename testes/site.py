@@ -45,14 +45,20 @@ p.js("S.ativo=null; salva('ativo'); UI.vai('config')"); time.sleep(1.2); p.js("d
 toca('Widget na tela inicial',10); time.sleep(4); foto('13-pedido-widget')
 nos=tela(); print('  dialogo:',[n.get('text') for n in nos if n.get('text')][:12])
 ok=toca(r'^(Adicionar à tela inicial|Adicionar automaticamente|Add to home screen|Add automatically|Adicionar)$',8,) ; confere('o Android ofereceu colocar o widget',ok)
-time.sleep(4); sh('input','keyevent','3'); time.sleep(3); foto('14-inicio-widget')
+time.sleep(4)
+def casa():
+    # o widget pode ter ido pra segunda pagina da tela inicial
+    sh('input','keyevent','3'); time.sleep(2.5)
+    if not acha(r'(na semana|Meta batida)'): sh('input','swipe','900','1000','150','1000','250'); time.sleep(1.5)
+casa(); foto('14-inicio-widget')
 g=sh('dumpsys','appwidget'); confere('widget colocado na tela inicial',re.search(r'SemanaWidget',g.split('Widgets:')[-1] if 'Widgets:' in g else g))
 nos=tela(); tx=[n.get('text') for n in nos if n.get('text')]; print('  tela inicial:',tx[:40])
+confere('o site soube que o widget entrou',espera(lambda:p.js('NATIVO.info.widget')==1,8),p.js('NATIVO.info.widget'))
 confere('widget com a semana, a sequencia e o proximo treino',any('de 3' in t for t in tx) and any('semana' in t for t in tx) and 'Costas e bíceps' in tx,tx[:40])
 ok=toca(r'^Começar$',8); time.sleep(5); confere('Comecar do widget abriu o treino certo sem recarregar',ok and p.js('S.ativo&&S.ativo.titulo')=='Costas e bíceps' and p.js('performance.timeOrigin')==o and p.js('UI.telaAtual')=='ativo',nat()); foto('15-comecou')
-sh('input','keyevent','3'); time.sleep(3); foto('16-widget-em-treino'); tx=[n.get('text') for n in tela() if n.get('text')]; confere('widget mostra o treino em andamento','Continuar' in tx,tx[:30])
+casa(); foto('16-widget-em-treino'); tx=[n.get('text') for n in tela() if n.get('text')]; confere('widget mostra o treino em andamento','Continuar' in tx,tx[:30])
 # ---- site fechado (arrastado dos recentes): Comecar abre do zero na ficha certa
-p.js("S.ativo=null; salva('ativo')"); time.sleep(4); print('  antes de fechar:',p.js('NATIVO._wu')[:200]); sh('am','force-stop','com.android.chrome'); time.sleep(2); sh('input','keyevent','3'); time.sleep(2); print('  tela:',[n.get('text') for n in tela() if n.get('text')][:16])
+p.js("S.ativo=null; salva('ativo')"); time.sleep(4); print('  antes de fechar:',p.js('NATIVO._wu')[:200]); sh('am','force-stop','com.android.chrome'); time.sleep(2); casa(); print('  tela:',[n.get('text') for n in tela() if n.get('text')][:16])
 ok=toca(r'^Começar$',8); time.sleep(10); p=Pagina(); p.liga(40); confere('Comecar com o app fechado abre direto no treino',ok and espera(lambda:p.js('S.ativo&&S.ativo.titulo')=='Costas e bíceps' and p.js('UI.telaAtual')=='ativo',15,1),nat()); foto('17-abriu-no-treino')
 confere('a ponte liga nessa abertura tambem',espera(lambda:p.js('NATIVO.on() && !!NATIVO.info.app'),15,1))
 # ---- todos os tamanhos e temas do widget

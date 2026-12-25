@@ -53,9 +53,9 @@ internal object Ponte {
     val callback = object : CustomTabsCallback() {
         override fun onNavigationEvent(navigationEvent: Int, extras: Bundle?) {
             when (navigationEvent) {
-                NAVIGATION_STARTED -> { carregada = false; pronta = false }
-                // so com a pagina pronta: antes disso a porta chega numa pagina que ainda nao escuta e se perde
-                NAVIGATION_FINISHED -> { naTela = true; carregada = true; pedeCanal() }
+                // So com a pagina pronta: antes disso a porta chega numa pagina que ainda nao escuta e se perde. O comeco
+                // de uma navegacao nao conta: abrir uma tela do app pelo site tambem "navega", e o Chrome cancela.
+                NAVIGATION_FINISHED -> { naTela = true; carregada = true; pronta = false; pedeCanal() }
                 TAB_SHOWN -> { naTela = true; if (carregada && !pronta) pedeCanal() }
                 TAB_HIDDEN -> naTela = false
             }
