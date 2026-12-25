@@ -33,9 +33,17 @@ p=do_zero(); entra(p,'sim'); confere('achou o botao Ativar',toca('^Ativar$',10))
 confere('permitiu: notificacoes, resumo e descanso ligados; lembrete nao',e['perm']=='granted' and e['push'].get('on') and e['desc'] and e['resumo'] and not e['lembrete'],e)
 confere('uma pergunta so' if API>=37 else '(Chrome antigo: %d perguntas)'%len(q),len(q)==1 if API>=37 else len(q)<=3,q)
 p.js("DESC.inicia(40,'Supino',null)"); confere('o descanso ja vai pra tela bloqueada, sem outra pergunta',espera(lambda:notifs().get('4101'),8)); p.js('DESC.para()')
-sh('am','force-stop',PKG); sh('am','force-stop','com.android.chrome'); time.sleep(2); p=abre(); time.sleep(6); e=json.loads(p.js(EST)); foto('sim-10-de-novo'); confere('abriu de novo: nao pergunta mais, e continua liberado',p.js(FOLHA)=='' and e['perm']=='granted' and e['tela']=='inicio',(p.js(FOLHA),e))
+sh('input','keyevent','3'); time.sleep(4)      # saiu do app antes (matar o Chrome na hora perde o que ele ainda nao gravou)
+sh('am','force-stop',PKG); sh('am','force-stop','com.android.chrome'); time.sleep(2); p=abre(); time.sleep(6); e=json.loads(p.js(EST)); foto('sim-10-de-novo')
+confere('abriu de novo: nao pergunta mais, e tudo continua ligado',p.js(FOLHA)=='' and e['perm']=='granted' and e['tela']=='inicio' and e['push'].get('on') and e['resumo'] and e['desc'],(p.js(FOLHA),e))
 # ---- recusa
 p=do_zero(); entra(p,'nao'); toca('^Ativar$',10); time.sleep(3.2); print('  tela:',textos()); foto('nao-1-pergunta'); a=acha(NAO); confere('recusou a pergunta do Android',a); a and sh('input','tap',str(a[0]),str(a[1])); time.sleep(3.2); e=json.loads(p.js(EST)); foto('nao-2-depois'); nos=textos()
 confere('recusou: o ForgeX percebe, explica e nao faz outra pergunta','Sem a permissão' in e['toast'] and not e['push'].get('on') and not acha(r'(quer enviar|wants to send|Permitir que|Allow .* to send)'),(e,nos))
 p.js("UI.vai('config')"); time.sleep(1.5); p.js("(()=>{ const b=[...document.querySelectorAll('#main .menu-op')].find(b=>/^Notificações push/.test(b.textContent)); b.scrollIntoView({block:'center'}); return 1; })()"); time.sleep(1); foto('nao-3-ajustes'); toca('^Notificações push',10); q=perguntas(SIM,'nao-4-de-novo'); p.js(SIMULA); print('  em Ajustes:',q); time.sleep(1); e=json.loads(p.js(EST)); foto('nao-5-fim'); confere('mudou de ideia em Ajustes: pergunta de novo e liga',e['notif'] and e['perm']=='granted' and e['push'].get('on'),(q,e))
+# ---- escolheu tambem a Conexao Saude: a explicacao dela vem depois dos avisos, e so entao o Android pergunta
+p=do_zero(); entra(p,'saude')
+if 'Conexão Saúde: Desligado' in p.js(LINHAS):
+    toca('^Conexão Saúde',10); time.sleep(1); foto('saude-1-escolheu'); confere('Conexao Saude marcada',json.loads(p.js(LINHAS))[3]=='Conexão Saúde: Ligado',p.js(LINHAS)); toca('^Ativar$',10); q=perguntas(SIM,'saude-2'); print('  perguntas:',q)
+    confere('depois dos avisos, a explicacao da Conexao Saude',espera(lambda:p.js(FOLHA)=='Conexão Saúde',8),p.js(FOLHA)); time.sleep(1); foto('saude-3-explica'); toca('^Continuar$',10); time.sleep(6); foto('saude-4-android'); print('  tela:',textos()); confere('...e a tela de permissao do Android abriu',not p.js('document.hasFocus()'),p.js(FOLHA))
+else: print('  (sem Conexao Saude neste aparelho)',p.js(LINHAS))
 sys.exit(fecha())
