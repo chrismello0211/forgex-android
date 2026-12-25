@@ -1,0 +1,8 @@
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /treino-gym/ HTTP/1.1" 200 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] code 404, message File not found
+[srv] "GET /favicon.ico HTTP/1.1" 404 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
+[srv] "GET /.well-known/assetlinks.json HTTP/1.1" 200 -
