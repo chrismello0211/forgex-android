@@ -43,7 +43,7 @@ p.js("UI.vai('config')"); time.sleep(1.5); p.js("(()=>{ const b=[...document.que
 # ---- escolheu tambem a Conexao Saude: a explicacao dela vem depois dos avisos, e so entao o Android pergunta
 p=do_zero(); entra(p,'saude')
 if 'Conexão Saúde: Desligado' in p.js(LINHAS):
-    toca('^Conexão Saúde',10); time.sleep(1); foto('saude-1-escolheu'); confere('Conexao Saude marcada',json.loads(p.js(LINHAS))[3]=='Conexão Saúde: Ligado',p.js(LINHAS)); toca('^Ativar$',10); q=perguntas(SIM,'saude-2'); print('  perguntas:',q)
+    toca('Conexão Saúde',10); time.sleep(1); foto('saude-1-escolheu'); confere('Conexao Saude marcada',json.loads(p.js(LINHAS))[3]=='Conexão Saúde: Ligado',p.js(LINHAS)); toca('^Ativar$',10); q=perguntas(SIM,'saude-2'); print('  perguntas:',q)
     confere('depois dos avisos, a explicacao da Conexao Saude',espera(lambda:p.js(FOLHA)=='Conexão Saúde',8),p.js(FOLHA)); time.sleep(1); foto('saude-3-explica'); toca('^Continuar$',10); time.sleep(6); foto('saude-4-android'); print('  tela:',textos()); confere('...e a tela de permissao do Android abriu',not p.js('document.hasFocus()'),p.js(FOLHA))
 else: print('  (sem Conexao Saude neste aparelho)',p.js(LINHAS))
 sys.exit(fecha())
